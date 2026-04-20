@@ -2,8 +2,14 @@ import type { Experience } from "../types";
 
 export const experienceData: Experience[] = [
   {
-    companyName: "GFC Golf Industry & MAO Culiram",
-    jobTitle: "Frontend Developer & IT Staff",
+    companyName: "Freya Company",
+    jobTitle: "IT Consultants",
+    date: "2026",
+    current: true,
+  },
+  {
+    companyName: "GritNexus",
+    jobTitle: "GFC Frontend Developer",
     date: "2026",
     current: true,
   },

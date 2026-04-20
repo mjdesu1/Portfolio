@@ -293,8 +293,15 @@ const Content = () => {
                       alt="Gallery item"
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                      <span className="text-white text-xs font-bold uppercase tracking-widest bg-black/40 px-3 py-1.5 rounded-full backdrop-blur-sm">View Full</span>
+                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center p-4 text-center">
+                      {item.title && (
+                        <span className="text-white text-sm font-bold mb-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                          {item.title}
+                        </span>
+                      )}
+                      <span className="text-white text-[10px] font-bold uppercase tracking-widest bg-white/20 px-3 py-1.5 rounded-full backdrop-blur-sm translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">
+                        View Full
+                      </span>
                     </div>
                   </div>
                 </CarouselItem>

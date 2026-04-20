@@ -31,4 +31,5 @@ export interface Projects {
 export interface GalleryItem {
   id: number;
   imgSrc: string;
+  title?: string;
 }
