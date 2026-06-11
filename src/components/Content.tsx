@@ -40,20 +40,14 @@ const Content = () => {
 
             <div className="flex flex-col gap-4 mt-5">
               <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed text-justify">
-                I am a <span className="text-gray-900 dark:text-white font-bold">BSIT undergraduate</span> and a <span className="text-gray-900 dark:text-white font-bold">passionate Web Developer</span> who enjoys
-                building <span className="text-gray-900 dark:text-white font-bold">modern, responsive, and user-focused</span> web applications and
-                websites. I have hands-on experience working with <span className="text-gray-900 dark:text-white font-bold">Vite, React, Node.js, TypeScript</span>, and modern web technologies. I actively leverage <span className="text-gray-900 dark:text-white font-bold">AI tools</span> as the new generation of development to stay efficient and ahead of the curve.
+                I'm a <span className="text-gray-900 dark:text-white font-bold">BS Information Technology undergraduate</span> and a <span className="text-gray-900 dark:text-white font-bold">passionate Web Developer</span> focused on building <span className="text-gray-900 dark:text-white font-bold">modern, responsive, and user-centered</span> web applications. While I'm still completing my degree, I'm already applying my skills <span className="text-gray-900 dark:text-white font-bold">beyond the classroom</span>, solving real-world IT problems, <span className="text-gray-900 dark:text-white font-bold">shipping actual projects</span>, and growing through every challenge that comes with it.
               </p>
 
               <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed text-justify">
-                During my college years, I actively participated in website and
-                web design competitions, including <span className="text-gray-900 dark:text-white font-bold">ATI</span> and various school-based projects.
-                Despite being an undergraduate, I have already gained <span className="text-gray-900 dark:text-white font-bold">extensive working experience</span> in real-world jobs, honing my problem-solving skills and technical expertise.
+                I believe learning and doing happen at the same time, not one after the other. I continuously bridge what I study with what the industry demands, work with technologies like <span className="text-gray-900 dark:text-white font-bold">React, Vite, TypeScript, and Node.js</span>, and leverage <span className="text-gray-900 dark:text-white font-bold">AI tools</span> to sharpen my workflow, all while keeping my code <span className="text-gray-900 dark:text-white font-bold">clean, efficient, and built to last</span>.
               </p>
 
-              <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed text-justify">
-                I am known as a <span className="text-gray-900 dark:text-white font-bold">fast worker</span> who is deeply dedicated to every project. I am the type of developer who <span className="text-gray-900 dark:text-white font-bold italic underline decoration-gray-900/20 dark:decoration-white/20 underline-offset-4">won't sleep</span> until the task is complete and every target is met. My goal is to grow while contributing to <span className="text-gray-900 dark:text-white font-bold">impactful projects</span> that solve real-world problems.
-              </p>
+
             </div>
           </div>
         </div>
@@ -154,7 +148,7 @@ const Content = () => {
           {/* DevOps & Cloud */}
           <div>
             <h4 className="text-sm text-gray-800 dark:text-gray-200 font-medium mb-3">
-              DevOps & Cloud
+              Tools & Technologies
             </h4>
             <div className="flex flex-wrap gap-2">
               {otherStacks.map((stack, index) => (

@@ -4,8 +4,8 @@ export const projects: Projects[] = [
   {
     title: "Freya Website",
     description: "Website for Freya Medical Product",
-    link: "#",
-    domainName: "Still Developing",
+    link: "https://freyawebsolutions.com/",
+    domainName: "freyawebsolutions.com",
   },
   {
     title: "Easy Abaca",
@@ -16,13 +16,13 @@ export const projects: Projects[] = [
   {
     title: "Scorecard Golf",
     description: "Digital scorecard and performance tracking for golf",
-    link: "#",
-    domainName: "Still Developing",
+    link: "https://score.golfpage.net/",
+    domainName: "score.golfpage.net",
   },
   {
-    title: "GFC Website",
-    description: "Official website for GFC Golf Industry",
-    link: "#",
-    domainName: "Still Developing",
+    title: "Golfpage Platform",
+    description: "Official platform for GFC Golf Industry",
+    link: "https://golfpage.net/",
+    domainName: "golfpage.net",
   },
 ];

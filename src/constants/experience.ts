@@ -9,7 +9,7 @@ export const experienceData: Experience[] = [
   },
   {
     companyName: "GritNexus",
-    jobTitle: "GFC Frontend Developer",
+    jobTitle: "CIO & Co-Founder",
     date: "2026",
     current: true,
   },

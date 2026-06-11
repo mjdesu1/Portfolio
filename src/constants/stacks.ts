@@ -60,6 +60,18 @@ export const otherStacks: otherSkills[] = [
   {
     name: "Github Actions",
   },
+  {
+    name: "Gemini AI",
+  },
+  {
+    name: "Claude AI",
+  },
+  {
+    name: "Render",
+  },
+  {
+    name: "Railway",
+  },
 ];
 
 export const devOpsCloudStacks: devOpsCloudSkills[] = [];
