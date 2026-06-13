@@ -4,8 +4,8 @@ export const projects: Projects[] = [
   {
     title: "Freya Website",
     description: "Website for Freya Medical Product",
-    link: "https://freyawebsolutions.com/",
-    domainName: "freyawebsolutions.com",
+    link: "https://freyamedsolutions.com/",
+    domainName: "freyamedsolutions.com",
   },
   {
     title: "Easy Abaca",
