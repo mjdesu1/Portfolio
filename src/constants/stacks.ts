@@ -7,16 +7,13 @@ import type {
 
 export const frontEndStacks: frontEndSkills[] = [
   {
-    name: "Javascript",
-  },
-  {
     name: "TypeScript",
   },
   {
     name: "React",
   },
   {
-    name: "Vite.js",
+    name: "Vite.ts",
   },
   {
     name: "Expo",

@@ -1,5 +1,5 @@
-import { MdDarkMode, MdLightMode } from "react-icons/md";
-import { Switch } from "@headlessui/react";
+import { motion } from "framer-motion";
+import { Sun, Moon } from "lucide-react";
 import { useTheme } from "@/hooks/use-theme";
 
 const ToggleMode = () => {
@@ -8,19 +8,28 @@ const ToggleMode = () => {
 
   return (
     <div className="absolute right-4 sm:right-10 lg:right-16 top-4 sm:top-8 lg:top-12 z-50">
-      <Switch
-        checked={isDark}
-        onChange={() => setTheme(isDark ? "light" : "dark")}
-        className="group inline-flex h-5 w-10 xl:h-6 xl:w-11 items-center rounded-full bg-gray-200 transition data-checked:bg-gray-800 dark:bg-gray-700"
+      <button
+        onClick={() => setTheme(isDark ? "light" : "dark")}
+        className="w-11 h-11 rounded-2xl glass-panel flex items-center justify-center cursor-pointer hover:border-foreground/30 hover:shadow-md active:scale-95 transition-all duration-300 relative overflow-hidden"
+        aria-label="Toggle theme"
       >
-        <span className="size-3 xl:size-4 translate-x-1 rounded-full bg-white transition group-data-checked:translate-x-6 flex items-center justify-center shadow-sm">
-          {isDark ? (
-            <MdDarkMode className="h-6 w-6 text-gray-700" />
-          ) : (
-            <MdLightMode className="h-6 w-6 text-yellow-500" />
-          )}
-        </span>
-      </Switch>
+        <motion.div
+          initial={false}
+          animate={{ rotate: isDark ? 90 : 0, scale: isDark ? 0 : 1 }}
+          transition={{ duration: 0.35, ease: "backOut" }}
+          className="absolute text-amber-500"
+        >
+          <Sun className="w-5 h-5 fill-amber-500/20" />
+        </motion.div>
+        <motion.div
+          initial={false}
+          animate={{ rotate: isDark ? 0 : -90, scale: isDark ? 1 : 0 }}
+          transition={{ duration: 0.35, ease: "backOut" }}
+          className="absolute text-violet-400"
+        >
+          <Moon className="w-5 h-5 fill-violet-400/20" />
+        </motion.div>
+      </button>
     </div>
   );
 };

@@ -1,10 +1,20 @@
-import { useState } from "react";
-import { HiOutlineBriefcase, HiOutlineXMark } from "react-icons/hi2";
+import { useState, useEffect, useRef } from "react";
+import { 
+  Briefcase, 
+  Code2, 
+  Sparkles, 
+  Terminal as TerminalIcon, 
+  ExternalLink, 
+  Image as ImageIcon, 
+  Heart, 
+  FolderGit2, 
+  X,
+  Send,
+  Linkedin,
+  Github,
+  Facebook
+} from "lucide-react";
 import { experienceData } from "../constants/experience";
-import { HiOutlineBeaker } from "react-icons/hi";
-import { HiOutlineFolderOpen } from "react-icons/hi";
-import { IoIosLink } from "react-icons/io";
-import { MdOutlineVideoLibrary } from "react-icons/md";
 import {
   backEndStacks,
   frontEndStacks,
@@ -19,249 +29,443 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { galleryData } from "@/constants/gallery";
-import { HiOutlinePhotograph } from "react-icons/hi";
 import { socialLinks } from "../constants/socials";
 import { motion, AnimatePresence } from "framer-motion";
 
 const Content = () => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
+  // Terminal state
+  const [terminalInput, setTerminalInput] = useState("");
+  const [terminalHistory, setTerminalHistory] = useState<Array<{ type: "input" | "output"; text: string }>>([
+    { type: "output", text: "Welcome to Joshua's Interactive Console! [Version 1.0.0]" },
+    { type: "output", text: "Type 'help' to see list of available commands." },
+  ]);
+  const terminalEndRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    terminalEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [terminalHistory]);
+
+  const handleTerminalSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const cmd = terminalInput.trim();
+    if (!cmd) return;
+
+    const cleanCmd = cmd.toLowerCase();
+    const newHistory = [...terminalHistory, { type: "input" as const, text: `$ ${cmd}` }];
+
+    switch (cleanCmd) {
+      case "help":
+        newHistory.push({
+          type: "output",
+          text: "Available commands: help, about, skills, experience, projects, contact, clear",
+        });
+        break;
+      case "about":
+        newHistory.push({
+          type: "output",
+          text: "Joshua Paloa is an IT student & web developer co-founding Grit Golfers LLC & developing for Freya Trading Incorporated. Passionate about typescript, clean layouts, and web solutions.",
+        });
+        break;
+      case "skills":
+        newHistory.push({
+          type: "output",
+          text: "Frontend: TypeScript, React, Vite.ts, MUI, Tailwind. Backend: Node.js, Supabase, MongoDB, MySQL. Tools: Figma, Git, Github, Vercel, Gemini/Claude AI.",
+        });
+        break;
+      case "experience":
+        newHistory.push({
+          type: "output",
+          text: "Developer @ Freya Trading Incorporated (2026) | CIO & Co-Founder @ Grit Golfers LLC (2026) | Frontend Developer @ Grit Golfers LLC (2026) | TS & React Developer @ Self-Study (2026) | UI/UX @ Grit Golfers LLC (2025).",
+        });
+        break;
+      case "projects":
+        newHistory.push({
+          type: "output",
+          text: "Freya Website (freyamedsolutions.com) | Easy Abaca (easyabaca.site) | Scorecard Golf (score.golfpage.net) | Golfpage Platform (golfpage.net)",
+        });
+        break;
+      case "contact":
+        newHistory.push({
+          type: "output",
+          text: "Email: michaeljoshuabarazanpaloa@gmail.com | LinkedIn: linkedin.com/in/michael-joshua-paloa-277a3a259",
+        });
+        break;
+      case "clear":
+        setTerminalHistory([]);
+        setTerminalInput("");
+        return;
+      default:
+        newHistory.push({
+          type: "output",
+          text: `Command not found: "${cmd}". Type "help" to see valid commands.`,
+        });
+    }
+
+    setTerminalHistory(newHistory);
+    setTerminalInput("");
+  };
+
   return (
-    <div className="w-full h-auto mt-6 lg:mt-8 flex flex-col gap-5 lg:gap-6 pb-8">
+    <div className="w-full h-auto mt-8 flex flex-col gap-6 lg:gap-8 pb-12 relative">
+      {/* Decorative background ambient glows */}
+      <div className="absolute top-[20%] right-[-10%] w-[350px] h-[350px] bg-blue-500/5 dark:bg-blue-500/10 rounded-full blur-[100px] pointer-events-none -z-10" />
+      <div className="absolute bottom-[20%] left-[-10%] w-[350px] h-[350px] bg-violet-500/5 dark:bg-violet-500/10 rounded-full blur-[100px] pointer-events-none -z-10" />
+
       {/* Row 1: About + Experience Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* About Section - Left Column */}
-        <div className="lg:col-span-7">
-          <div className="border border-gray-200 dark:border-gray-700 py-5 px-5 rounded-xl h-full bg-white dark:bg-gray-900">
-            <h3 className="text-md font-semibold flex items-center gap-2 text-gray-900 dark:text-white">
-              <HiOutlineBriefcase className="w-4 h-4 text-gray-600 dark:text-gray-400" />
-              About
-            </h3>
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="lg:col-span-7"
+        >
+          <div className="glass-panel py-6 px-6 rounded-2xl h-full flex flex-col justify-between hover:shadow-md hover:border-foreground/15 transition-all duration-300 border border-gray-250 dark:border-gray-800 bg-white dark:bg-gray-900">
+            <div>
+              <div className="flex items-center justify-between mb-5">
+                <h3 className="text-sm lg:text-base font-bold uppercase tracking-wider flex items-center gap-2.5 text-gray-900 dark:text-white">
+                  <span className="p-1.5 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400">
+                    <Sparkles className="w-4 h-4" />
+                  </span>
+                  About Me
+                </h3>
+                <span className="text-[11px] font-bold uppercase tracking-widest bg-blue-500/10 text-blue-600 dark:text-blue-400 px-3 py-1 rounded-full">
+                  Undergrad / Innovator
+                </span>
+              </div>
 
-            <div className="flex flex-col gap-4 mt-5">
-              <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed text-justify">
-                I'm a <span className="text-gray-900 dark:text-white font-bold">BS Information Technology undergraduate</span> and a <span className="text-gray-900 dark:text-white font-bold">passionate Web Developer</span> focused on building <span className="text-gray-900 dark:text-white font-bold">modern, responsive, and user-centered</span> web applications. While I'm still completing my degree, I'm already applying my skills <span className="text-gray-900 dark:text-white font-bold">beyond the classroom</span>, solving real-world IT problems, <span className="text-gray-900 dark:text-white font-bold">shipping actual projects</span>, and growing through every challenge that comes with it.
-              </p>
+              <div className="flex flex-col gap-4 mt-2">
+                <p className="text-[15px] font-bold text-gray-800 dark:text-gray-200 leading-relaxed text-justify">
+                  I am a <span className="text-blue-600 font-extrabold">BS Information Technology undergraduate</span> and a forward-thinking Web Developer, bridging classroom concepts with high-impact software design.
+                </p>
+                <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed text-justify">
+                  I continuously apply my skills beyond the textbook, architecting real projects and learning directly in the field. Currently co-founding <span className="font-semibold text-gray-900 dark:text-white">Grit Golfers LLC</span> as CIO, and designing modern systems as a Developer for <span className="font-semibold text-gray-900 dark:text-white">Freya Trading Incorporated</span>.
+                </p>
+                <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed text-justify">
+                  My workflow balances robust technologies like <span className="font-semibold text-gray-900 dark:text-white">React, TypeScript, Node.js</span>, and modern AI developer tools to keep software clean, stable, and built to scale.
+                </p>
+              </div>
+            </div>
 
-              <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed text-justify">
-                I believe learning and doing happen at the same time, not one after the other. I continuously bridge what I study with what the industry demands, work with technologies like <span className="text-gray-900 dark:text-white font-bold">React, Vite, TypeScript, and Node.js</span>, and leverage <span className="text-gray-900 dark:text-white font-bold">AI tools</span> to sharpen my workflow, all while keeping my code <span className="text-gray-900 dark:text-white font-bold">clean, efficient, and built to last</span>.
-              </p>
-
-
+            <div className="border-t border-gray-100 dark:border-gray-800 pt-5 mt-6 flex justify-between items-center text-xs text-gray-500 dark:text-gray-400 font-semibold">
+              <span>Focus: Full-Stack Web Development</span>
+              <span>Available for Freelance & Consultation</span>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Experience Section - Right Column */}
-        <div className="lg:col-span-5">
-          <div className="border border-gray-200 dark:border-gray-700 py-5 px-5 rounded-xl h-full bg-white dark:bg-gray-900">
-            <h3 className="text-md font-semibold flex items-center gap-2 mb-4 text-gray-900 dark:text-white">
-              <HiOutlineBriefcase className="w-4 h-4 text-gray-600 dark:text-gray-400" />
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="lg:col-span-5"
+        >
+          <div className="glass-panel py-6 px-6 rounded-2xl h-full hover:shadow-md hover:border-foreground/15 transition-all duration-300 border border-gray-250 dark:border-gray-800 bg-white dark:bg-gray-900">
+            <h3 className="text-sm lg:text-base font-bold uppercase tracking-wider flex items-center gap-2.5 mb-6 text-gray-900 dark:text-white">
+              <span className="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
+                <Briefcase className="w-4 h-4" />
+              </span>
               Experience
             </h3>
 
             <div className="relative">
               {/* Timeline line */}
-              <div className="absolute left-1.25 top-2 bottom-2 w-0.5 bg-gray-200 dark:bg-gray-700"></div>
+              <div className="absolute left-[7px] top-2.5 bottom-2.5 w-0.5 bg-gray-200 dark:bg-gray-800"></div>
 
               {/* Timeline items */}
-              <div className="space-y-4">
+              <div className="space-y-6">
                 {experienceData.map((exp, index) => (
-                  <div key={index} className="relative flex items-start gap-4">
+                  <div key={index} className="relative flex items-start gap-4 group">
                     {/* Timeline dot */}
-                    <div
-                      className={`w-3 h-3 rounded-full z-10 shrink-0 ${exp.current
-                        ? "bg-black dark:bg-white"
-                        : "bg-gray-300 dark:bg-gray-600"
-                        }`}
-                    ></div>
+                    <div className="relative shrink-0 z-10 flex items-center justify-center w-4 h-4 mt-0.5">
+                      {exp.current ? (
+                        <>
+                          <div className="absolute w-4.5 h-4.5 rounded-full bg-blue-500/30 dark:bg-blue-400/30 animate-ping"></div>
+                          <div className="w-3.5 h-3.5 rounded-full bg-blue-500 dark:bg-blue-400 border border-background shadow-sm"></div>
+                        </>
+                      ) : (
+                        <div className="w-3 h-3 rounded-full bg-gray-300 dark:bg-gray-700 border border-background group-hover:bg-indigo-400 dark:group-hover:bg-indigo-500 transition-colors"></div>
+                      )}
+                    </div>
 
                     {/* Content */}
-                    <div className="flex-1 flex justify-between items-start min-w-0">
-                      <div className="min-w-0 flex-1 pr-2">
-                        <h4 className="text-sm font-semibold text-black dark:text-white">
+                    <div className="flex-1 min-w-0">
+                      <div className="flex justify-between items-start gap-2 mb-0.5">
+                        <h4 className="text-sm font-bold text-gray-900 dark:text-white leading-tight group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors">
                           {exp.jobTitle}
                         </h4>
-                        <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
-                          {exp.companyName}
-                        </p>
+                        <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-650 dark:text-gray-400 tracking-wider">
+                          {exp.date}
+                        </span>
                       </div>
-                      <span className="text-xs font-medium text-gray-600 dark:text-gray-400 shrink-0">
-                        {exp.date}
-                      </span>
+                      <p className="text-[11px] font-bold text-gray-500 dark:text-gray-405 uppercase tracking-wider">
+                        {exp.companyName}
+                      </p>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* Row 2: Tech Stack - Full Width */}
-      <div className="border border-gray-200 dark:border-gray-700 py-5 px-5 rounded-xl bg-white dark:bg-gray-900">
-        <div className="flex items-center justify-between mb-4">
-          <h3 className="text-md font-semibold flex items-center gap-2 text-gray-900 dark:text-white">
-            <HiOutlineBeaker className="w-4 h-4 text-gray-600 dark:text-gray-400" />
+      <motion.div 
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.2 }}
+        className="glass-panel py-6 px-6 rounded-2xl hover:shadow-md hover:border-foreground/15 transition-all duration-300 border border-gray-205 dark:border-gray-800 bg-white dark:bg-gray-900"
+      >
+        <div className="flex items-center justify-between mb-6 border-b border-gray-100 dark:border-gray-800 pb-4">
+          <h3 className="text-sm lg:text-base font-bold uppercase tracking-wider flex items-center gap-2.5 text-gray-900 dark:text-white">
+            <span className="p-1.5 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400">
+              <Code2 className="w-4.5 h-4.5" />
+            </span>
             Tech Stack
           </h3>
-          <span className="text-sm text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 cursor-pointer">
-            View All →
+          <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-widest bg-blue-500/10 px-3.5 py-1.5 rounded-xl hover:bg-blue-500/20 transition-all cursor-pointer">
+            Core Competencies
           </span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Frontend */}
-          <div>
-            <h4 className="text-sm text-gray-800 dark:text-gray-200 font-medium mb-3">
-              Frontend
+          <div className="flex flex-col gap-3.5">
+            <h4 className="text-xs font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400 flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+              Frontend Development
             </h4>
             <div className="flex flex-wrap gap-2">
               {frontEndStacks.map((stack, index) => (
-                <div
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
                   key={index}
-                  className="text-xs py-1.5 px-3 border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors text-gray-800 dark:text-gray-200"
+                  className="text-xs font-medium py-1.5 px-3.5 border border-blue-500/10 dark:border-blue-500/20 bg-blue-500/5 text-blue-700 dark:text-blue-300 rounded-xl hover:bg-blue-500/10 transition-colors shadow-sm cursor-default"
                 >
                   {stack.name}
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
 
           {/* Backend */}
-          <div>
-            <h4 className="text-sm text-gray-800 dark:text-gray-200 font-medium mb-3">
-              Backend
+          <div className="flex flex-col gap-3.5">
+            <h4 className="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              Backend & Database
             </h4>
             <div className="flex flex-wrap gap-2">
               {backEndStacks.map((stack, index) => (
-                <div
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
                   key={index}
-                  className="text-xs py-1.5 px-3 border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors text-gray-800 dark:text-gray-200"
+                  className="text-xs font-medium py-1.5 px-3.5 border border-emerald-500/10 dark:border-emerald-500/20 bg-emerald-500/5 text-emerald-700 dark:text-emerald-300 rounded-xl hover:bg-emerald-500/10 transition-colors shadow-sm cursor-default"
                 >
                   {stack.name}
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
 
-          {/* DevOps & Cloud */}
-          <div>
-            <h4 className="text-sm text-gray-800 dark:text-gray-200 font-medium mb-3">
-              Tools & Technologies
+          {/* DevOps & Tools */}
+          <div className="flex flex-col gap-3.5">
+            <h4 className="text-xs font-extrabold uppercase tracking-wider text-violet-600 dark:text-violet-400 flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-violet-500"></span>
+              Tools & Workflow
             </h4>
             <div className="flex flex-wrap gap-2">
               {otherStacks.map((stack, index) => (
-                <div
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
                   key={index}
-                  className="text-xs py-1.5 px-3 border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors text-gray-800 dark:text-gray-200"
+                  className="text-xs font-medium py-1.5 px-3.5 border border-violet-500/10 dark:border-violet-500/20 bg-violet-500/5 text-violet-700 dark:text-violet-300 rounded-xl hover:bg-violet-500/10 transition-colors shadow-sm cursor-default"
                 >
                   {stack.name}
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
 
-      {/* Row 3: Beyond Coding + Projects Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6">
-        {/* Beyond Coding Section */}
-        <div className="border border-gray-200 dark:border-gray-700 py-5 px-5 rounded-xl bg-white dark:bg-gray-900">
-          <h3 className="text-md font-semibold flex items-center gap-2 mb-4 text-gray-900 dark:text-white">
-            <IoIosLink className="w-4 h-4 text-gray-600 dark:text-gray-400" />
-            Social Links
-          </h3>
-          <div className="flex flex-col gap-3">
-            {socialLinks.map((social, index) => {
-              const IconComponent = social.icon;
-              return (
-                <a
-                  key={index}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 px-4 py-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-gray-300 dark:hover:border-gray-600 transition-all duration-200 group"
+      {/* Row 3: Interactive CLI Console + Projects */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* Left Column: Interactive Terminal CLI & Social Links */}
+        <div className="lg:col-span-5 flex flex-col gap-6">
+          {/* Terminal Console component */}
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6 }}
+            className="w-full rounded-2xl border border-gray-250 dark:border-gray-800 bg-gray-950 text-gray-200 overflow-hidden shadow-xl"
+          >
+            {/* Terminal Window Header */}
+            <div className="bg-gray-900 border-b border-gray-850 py-2.5 px-4 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="w-3 h-3 rounded-full bg-rose-500 inline-block"></span>
+                <span className="w-3 h-3 rounded-full bg-amber-500 inline-block"></span>
+                <span className="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
+              </div>
+              <span className="text-[11px] font-bold text-gray-500 uppercase tracking-widest font-mono">
+                developer-terminal.exe
+              </span>
+              <TerminalIcon className="w-3.5 h-3.5 text-gray-500" />
+            </div>
+
+            {/* Terminal Body */}
+            <div className="p-4 h-[220px] overflow-y-auto font-mono text-[11px] leading-relaxed flex flex-col gap-1.5">
+              {terminalHistory.map((item, idx) => (
+                <div 
+                  key={idx} 
+                  className={item.type === "input" ? "text-blue-400 font-bold" : "text-emerald-400"}
                 >
-                  <IconComponent className="w-5 h-5 text-gray-700 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-white transition-colors shrink-0" />
-                  <span className="text-sm font-medium text-gray-900 dark:text-white">
-                    {social.name}
-                  </span>
-                </a>
-              );
-            })}
+                  {item.text}
+                </div>
+              ))}
+              <div ref={terminalEndRef} />
+            </div>
+
+            {/* Terminal Form */}
+            <form onSubmit={handleTerminalSubmit} className="bg-gray-900 border-t border-gray-850 p-2.5 flex items-center font-mono text-[11px]">
+              <span className="text-blue-400 mr-2 font-bold shrink-0">$</span>
+              <input
+                type="text"
+                value={terminalInput}
+                onChange={(e) => setTerminalInput(e.target.value)}
+                placeholder="type help..."
+                className="w-full bg-transparent outline-none border-none text-emerald-400 font-mono placeholder:text-gray-600"
+              />
+            </form>
+          </motion.div>
+
+          {/* Social Links */}
+          <div className="glass-panel py-5 px-5 rounded-2xl hover:shadow-md hover:border-foreground/15 transition-all duration-300 border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
+            <h3 className="text-xs lg:text-sm font-extrabold uppercase tracking-wider flex items-center gap-2 mb-4 text-gray-900 dark:text-white">
+              <span className="p-1.5 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400">
+                <Send className="w-4 h-4" />
+              </span>
+              Connect Online
+            </h3>
+            <div className="grid grid-cols-3 gap-2.5">
+              {socialLinks.map((social, index) => {
+                const IconComponent = social.name.toLowerCase() === "linkedin" 
+                  ? Linkedin 
+                  : social.name.toLowerCase() === "github" 
+                  ? Github 
+                  : Facebook;
+                return (
+                  <a
+                    key={index}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex flex-col items-center justify-center p-3 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-55 dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 group text-center"
+                  >
+                    <IconComponent className="w-5 h-5 text-gray-600 dark:text-gray-400 group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors shrink-0 mb-1" />
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-550 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white transition-colors">
+                      {social.name}
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
           </div>
         </div>
 
-        <div className="lg:col-span-2 flex flex-col gap-5 lg:gap-6">
-          <div className="border border-gray-200 dark:border-gray-700 py-5 px-5 rounded-xl bg-white dark:bg-gray-900">
-            <h3 className="text-md font-semibold flex items-center gap-2 mb-4 text-gray-900 dark:text-white">
-              <MdOutlineVideoLibrary className="w-4 h-4 text-gray-600 dark:text-gray-400" />
-              Beyond Coding
+        {/* Right Column: Beyond Coding & Projects */}
+        <div className="lg:col-span-7 flex flex-col gap-6">
+          {/* Beyond Coding text */}
+          <div className="glass-panel py-6 px-6 rounded-2xl hover:shadow-md hover:border-foreground/15 transition-all duration-300 border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
+            <h3 className="text-sm font-bold uppercase tracking-wider flex items-center gap-2.5 mb-3.5 text-gray-900 dark:text-white">
+              <span className="p-1.5 rounded-lg bg-pink-500/10 text-pink-600 dark:text-pink-400">
+                <Heart className="w-4 h-4" />
+              </span>
+              Beyond Programming
             </h3>
-            <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
-              When not writing code, I enjoy staying active and entertained. I'm
-              passionate about{" "}
-              <span className="text-blue-600 dark:text-blue-400 hover:underline cursor-pointer">
-                jogging
-              </span>
-              ,{" "}
-              <span className="text-blue-600 dark:text-blue-400 hover:underline cursor-pointer">
-                cycling
-              </span>
-              , and{" "}
-              <span className="text-blue-600 dark:text-blue-400 hover:underline cursor-pointer">
-                online gaming
-              </span>
-              . These activities help me maintain a healthy work-life balance and
-              provide a great way to unwind and relax.
+            <p className="text-sm text-gray-650 dark:text-gray-400 leading-relaxed text-justify">
+              When I take a break from compiling and writing scripts, I make sure to recharge by staying active. I enjoy spending my free time <span className="font-semibold text-gray-800 dark:text-gray-200">jogging</span>, <span className="font-semibold text-gray-800 dark:text-gray-200">cycling</span> around town, and diving into <span className="font-semibold text-gray-800 dark:text-gray-200">online gaming</span> with friends. Staying physically active and gaming provides a balanced, healthy routine that sparks creative problem solving in my work.
             </p>
           </div>
 
           {/* Projects Section */}
-          <div className="border border-gray-200 dark:border-gray-700 py-5 px-5 rounded-xl bg-white dark:bg-gray-900">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-md font-semibold flex items-center gap-2 text-gray-900 dark:text-white">
-                <HiOutlineFolderOpen className="w-4 h-4 text-gray-600 dark:text-gray-400" />
+          <div className="glass-panel py-6 px-6 rounded-2xl hover:shadow-md hover:border-foreground/15 transition-all duration-300 border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
+            <div className="flex items-center justify-between mb-5">
+              <h3 className="text-sm lg:text-base font-bold uppercase tracking-wider flex items-center gap-2.5 text-gray-900 dark:text-white">
+                <span className="p-1.5 rounded-lg bg-teal-500/10 text-teal-600 dark:text-teal-400">
+                  <FolderGit2 className="w-4.5 h-4.5" />
+                </span>
                 Recent Projects
               </h3>
-              <span className="text-sm text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 cursor-pointer">
-                View All →
+              <span className="text-xs font-bold text-teal-600 dark:text-teal-400 uppercase tracking-widest bg-teal-500/10 px-3.5 py-1.5 rounded-xl hover:bg-teal-500/20 transition-all cursor-pointer">
+                Full Portfolio
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {projects.slice(0, 6).map((project, index) => (
-                <a
-                  key={index}
-                  href={project.link !== "#" ? project.link : undefined}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`border border-gray-200 dark:border-gray-700 rounded-lg p-3 hover:border-gray-300 dark:hover:border-gray-600 hover:shadow-sm transition-all bg-white dark:bg-gray-800 flex flex-col justify-between ${project.link !== "#" ? "cursor-pointer" : "cursor-default opacity-80"
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {projects.slice(0, 6).map((project, index) => {
+                // Same stack for all projects: React, Vite.ts, MUI, TypeScript
+                const projectBadges = ["React", "Vite.ts", "MUI", "TypeScript"];
+
+                return (
+                  <a
+                    key={index}
+                    href={project.link !== "#" ? project.link : undefined}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`group border border-gray-200 dark:border-gray-800 rounded-xl p-4 hover:border-blue-500/30 dark:hover:border-blue-400/30 hover:shadow-md transition-all bg-gray-50/50 dark:bg-gray-850/40 flex flex-col justify-between ${
+                      project.link !== "#" ? "cursor-pointer" : "cursor-default opacity-85"
                     }`}
-                >
-                  <div>
-                    <h4 className="font-semibold text-sm text-gray-900 dark:text-white">
-                      {project.title}
-                    </h4>
-                    <p className="text-xs text-gray-600 dark:text-gray-400 mt-1 line-clamp-2">
-                      {project.description}
-                    </p>
-                  </div>
-                  <span className="inline-block mt-2 bg-gray-100 dark:bg-gray-700 px-2 py-1 text-[10px] rounded text-gray-700 dark:text-gray-300 w-fit">
-                    {project.domainName}
-                  </span>
-                </a>
-              ))}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-1 mb-1">
+                        <h4 className="font-bold text-[14px] text-gray-900 dark:text-white group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors">
+                          {project.title}
+                        </h4>
+                        {project.link !== "#" && (
+                          <ExternalLink className="w-3.5 h-3.5 text-gray-400 group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-all" />
+                        )}
+                      </div>
+                      <p className="text-[12px] text-gray-550 dark:text-gray-400 mt-1 line-clamp-2 leading-relaxed">
+                        {project.description}
+                      </p>
+                    </div>
+
+                    <div className="mt-4 pt-3 border-t border-gray-200 dark:border-gray-800/60 flex flex-col gap-2">
+                      {/* Interactive stack badges */}
+                      <div className="flex flex-wrap gap-1">
+                        {projectBadges.map((badge, bIdx) => (
+                          <span key={bIdx} className="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-gray-550 dark:text-gray-400">
+                            {badge}
+                          </span>
+                        ))}
+                      </div>
+                      <span className="text-[10px] font-bold text-gray-400 dark:text-gray-500">
+                        {project.domainName}
+                      </span>
+                    </div>
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>
       </div>
 
       {/* Row 4: Gallery Section */}
-      <div className="border border-gray-200 dark:border-gray-700 py-5 px-5 rounded-xl bg-white dark:bg-gray-900">
-        <h3 className="text-md font-semibold flex items-center gap-2 mb-4 text-gray-900 dark:text-white">
-          <HiOutlinePhotograph className="w-4 h-4 text-gray-600 dark:text-gray-400" />
+      <motion.div 
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.3 }}
+        className="glass-panel py-6 px-6 rounded-2xl hover:shadow-md hover:border-foreground/15 transition-all duration-300 border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900"
+      >
+        <h3 className="text-sm lg:text-base font-bold uppercase tracking-wider flex items-center gap-2.5 mb-5 text-gray-900 dark:text-white">
+          <span className="p-1.5 rounded-lg bg-pink-500/10 text-pink-600 dark:text-pink-400">
+            <ImageIcon className="w-4.5 h-4.5" />
+          </span>
           Gallery
         </h3>
 
@@ -279,40 +483,39 @@ const Content = () => {
                   className="pl-2 md:pl-4 basis-full md:basis-1/3 lg:basis-1/5"
                 >
                   <div
-                    className="overflow-hidden rounded-lg aspect-4/5 cursor-pointer group relative"
+                    className="overflow-hidden rounded-xl aspect-4/5 cursor-pointer group relative border border-gray-200 dark:border-gray-800"
                     onClick={() => setSelectedImage(item.imgSrc)}
                   >
                     <img
                       src={item.imgSrc}
                       alt="Gallery item"
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center p-4 text-center">
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-end p-4 text-center">
                       {item.title && (
-                        <span className="text-white text-sm font-bold mb-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                        <span className="text-white text-[13px] font-bold mb-2 translate-y-3 group-hover:translate-y-0 transition-transform duration-300">
                           {item.title}
                         </span>
                       )}
-                      <span className="text-white text-[10px] font-bold uppercase tracking-widest bg-white/20 px-3 py-1.5 rounded-full backdrop-blur-sm translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">
-                        View Full
+                      <span className="text-white text-[9px] font-extrabold uppercase tracking-widest bg-white/20 px-3 py-1.5 rounded-lg backdrop-blur-sm translate-y-3 group-hover:translate-y-0 transition-transform duration-300 delay-75">
+                        Expand View
                       </span>
                     </div>
                   </div>
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious className="hidden md:flex -left-4 lg:-left-5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 shadow-md hover:bg-gray-50 dark:hover:bg-gray-700" />
-            <CarouselNext className="hidden md:flex -right-4 lg:-right-5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 shadow-md hover:bg-gray-50 dark:hover:bg-gray-700" />
+            <CarouselPrevious className="hidden md:flex -left-4 lg:-left-5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-md hover:bg-gray-50 dark:hover:bg-gray-850 text-gray-700 dark:text-gray-300" />
+            <CarouselNext className="hidden md:flex -right-4 lg:-right-5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-md hover:bg-gray-50 dark:hover:bg-gray-850 text-gray-700 dark:text-gray-300" />
           </Carousel>
 
-          {/* Mobile navigation dots or swipe indicator */}
           <div className="flex justify-center mt-4 md:hidden">
-            <p className="text-xs text-gray-500 dark:text-gray-400">
+            <p className="text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest animate-pulse">
               Swipe to see more →
             </p>
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Lightbox / Full Screen Modal */}
       <AnimatePresence>
@@ -328,19 +531,19 @@ const Content = () => {
               initial={{ scale: 0.5, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.5, opacity: 0 }}
-              className="absolute top-6 right-6 p-3 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors z-[101]"
+              className="absolute top-6 right-6 p-2.5 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors z-[101] cursor-pointer"
               onClick={(e) => {
                 e.stopPropagation();
                 setSelectedImage(null);
               }}
             >
-              <HiOutlineXMark className="w-8 h-8" />
+              <X className="w-6 h-6" />
             </motion.button>
 
             <motion.img
-              initial={{ scale: 0.9, y: 20 }}
+              initial={{ scale: 0.95, y: 15 }}
               animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.9, y: 20 }}
+              exit={{ scale: 0.95, y: 15 }}
               src={selectedImage}
               alt="Full view"
               className="max-w-full max-h-full object-contain rounded-xl shadow-2xl"

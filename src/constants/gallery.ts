@@ -10,7 +10,7 @@ export const galleryData: GalleryItem[] = [
   {
     id: 1,
     imgSrc: GritNexus,
-    title: "GritNexus",
+    title: "Grit Golfers LLC",
   },
   {
     id: 2,

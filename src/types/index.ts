@@ -3,6 +3,7 @@ export interface Experience {
   companyName: string;
   date: string;
   current: boolean;
+  description?: string;
 }
 
 export interface frontEndSkills {
