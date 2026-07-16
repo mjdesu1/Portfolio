@@ -4,8 +4,7 @@ import ProfileImageHover from "../assets/images/profile1.png";
 import { ReactComponent as VerifiedCheck } from "../assets/svg/verified-check.svg";
 import { ReactComponent as Location } from "../assets/svg/location.svg";
 import { IoNewspaperOutline } from "react-icons/io5";
-import { FaAngleRight } from "react-icons/fa";
-import { IoIosSend } from "react-icons/io";
+import { FaAngleRight, FaCertificate } from "react-icons/fa";
 import { personalLinks } from "../constants/personal";
 import AchievementButton from "./AchievementButton";
 import { motion } from "framer-motion";
@@ -31,7 +30,7 @@ const Header = () => {
           onTouchEnd={() => setIsHovered(false)}
         >
           {/* Animated gradient ring */}
-          <div className="absolute inset-0 bg-gradient-to-tr from-blue-500 via-indigo-400 to-violet-500 rounded-3xl blur-[1.5px] opacity-70 group-hover:opacity-100 transition-opacity duration-500" />
+          <div className="absolute inset-0 bg-gradient-to-tr from-blue-500 via-indigo-500 to-blue-600 rounded-3xl blur-[1.5px] opacity-70 group-hover:opacity-100 transition-opacity duration-500" />
           
           <div className="absolute inset-[3px] bg-background rounded-[21px] overflow-hidden shadow-xl">
             <img
@@ -72,14 +71,14 @@ const Header = () => {
             </div>
 
             <div className="flex items-center gap-1.5 text-xs lg:text-sm font-semibold text-gray-500 dark:text-gray-400">
-              <Location className="w-4 h-4 text-blue-500 dark:text-blue-400 shrink-0 animate-bounce" style={{ animationDuration: "2s" }} />
+              <Location className="w-4 h-4 text-blue-500 dark:text-blue-400 shrink-0" />
               <span>Libertad, Bunawan, Agusan del Sur, Philippines</span>
             </div>
 
             <h2 className="text-base lg:text-lg font-semibold text-gray-800 dark:text-gray-300 mt-0.5 flex flex-wrap items-center justify-center sm:justify-start gap-2">
               <span className="text-gradient-primary font-bold">Front-end Developer</span>
               <span className="text-gray-300 dark:text-gray-700">|</span>
-              <span className="text-gray-650 dark:text-gray-400 font-semibold">Web Developer</span>
+              <span className="text-gray-600 dark:text-gray-400 font-semibold">Web Developer</span>
             </h2>
           </motion.div>
 
@@ -100,11 +99,11 @@ const Header = () => {
               <FaAngleRight className="w-3.5 h-3.5" />
             </a>
             <a
-              href={personalLinks.email}
-              className="h-10 px-5 border border-gray-300 dark:border-gray-700 text-gray-750 dark:text-gray-300 font-bold text-xs lg:text-sm rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800/50 hover:border-gray-400 dark:hover:border-gray-605 transition-all flex items-center gap-2 shadow-sm hover:-translate-y-0.5 active:translate-y-0"
+              href="#"
+              className="h-10 px-5 border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 font-bold text-xs lg:text-sm rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800/50 hover:border-gray-400 dark:hover:border-gray-600 transition-all flex items-center gap-2 shadow-sm hover:-translate-y-0.5 active:translate-y-0"
             >
-              <IoIosSend className="w-4.5 h-4.5" />
-              Send Email
+              <FaCertificate className="w-4 h-4 text-blue-500 dark:text-blue-400" />
+              Certificates
             </a>
             <AchievementButton />
           </motion.div>

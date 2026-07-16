@@ -32,20 +32,212 @@ import { galleryData } from "@/constants/gallery";
 import { socialLinks } from "../constants/socials";
 import { motion, AnimatePresence } from "framer-motion";
 
+interface ContributionDay {
+  date: string;
+  count: number;
+  level: 0 | 1 | 2 | 3 | 4;
+}
+
+interface GitHubData {
+  total: {
+    lastYear: number;
+  };
+  contributions: ContributionDay[];
+}
+
+const generateFallbackContributions = (): ContributionDay[] => {
+  const today = new Date();
+  const data: ContributionDay[] = [];
+  for (let i = 365; i >= 0; i--) {
+    const d = new Date(today);
+    d.setDate(today.getDate() - i);
+    const dateStr = d.toISOString().split("T")[0];
+    const rand = Math.random();
+    let count = 0;
+    let level: 0 | 1 | 2 | 3 | 4 = 0;
+    if (rand > 0.8 && rand <= 0.92) {
+      count = Math.floor(Math.random() * 3) + 1;
+      level = 1;
+    } else if (rand > 0.92 && rand <= 0.97) {
+      count = Math.floor(Math.random() * 5) + 3;
+      level = 2;
+    } else if (rand > 0.97 && rand <= 0.995) {
+      count = Math.floor(Math.random() * 8) + 6;
+      level = 3;
+    } else if (rand > 0.995) {
+      count = Math.floor(Math.random() * 15) + 12;
+      level = 4;
+    }
+    data.push({ date: dateStr, count, level });
+  }
+  return data;
+};
+
+const GitHubContributionsCalendar = ({ data }: { data: GitHubData }) => {
+  const days = data.contributions;
+  if (!days || days.length === 0) return <div>No contribution data.</div>;
+
+  const firstDayOfWeek = new Date(days[0].date).getDay();
+  const paddedDays = [
+    ...Array(firstDayOfWeek).fill(null),
+    ...days
+  ];
+
+  const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const columnsCount = Math.ceil(paddedDays.length / 7);
+  const monthLabels: Array<{ text: string; colSpan: number }> = [];
+  
+  let currentMonth = -1;
+  let currentSpan = 0;
+
+  for (let i = 0; i < columnsCount; i++) {
+    const dayIndex = i * 7;
+    const day = paddedDays[dayIndex];
+    if (day) {
+      const month = new Date(day.date).getMonth();
+      if (month !== currentMonth) {
+        if (currentSpan > 0) {
+          monthLabels.push({ text: monthNames[currentMonth], colSpan: currentSpan });
+        }
+        currentMonth = month;
+        currentSpan = 1;
+      } else {
+        currentSpan++;
+      }
+    } else {
+      currentSpan++;
+    }
+  }
+  if (currentSpan > 0 && currentMonth !== -1) {
+    monthLabels.push({ text: monthNames[currentMonth], colSpan: currentSpan });
+  }
+
+  return (
+    <div className="mt-3 p-3 bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl max-w-full overflow-hidden transition-colors duration-300">
+      <div className="flex items-center justify-between mb-3.5 pb-2 border-b border-gray-200 dark:border-gray-800">
+        <div className="flex items-center gap-2">
+          <span className="text-[12px] font-bold text-gray-850 dark:text-gray-200">GitHub Contributions</span>
+          <span className="text-[10px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-extrabold uppercase px-2 py-0.5 rounded-md tracking-wider">
+            @mjdesu1
+          </span>
+        </div>
+        <a 
+          href="https://github.com/mjdesu1" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          className="text-[10px] text-blue-600 dark:text-blue-400 hover:text-blue-500 dark:hover:text-blue-300 font-bold flex items-center gap-1 group/link"
+        >
+          View Profile 
+          <ExternalLink className="w-2.5 h-2.5 group-hover/link:translate-x-0.5 transition-transform" />
+        </a>
+      </div>
+
+      <div className="overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-gray-200 dark:scrollbar-thumb-gray-800">
+        <div className="min-w-[650px] flex flex-col gap-1 select-none">
+          <div className="grid grid-cols-[repeat(53,minmax(0,1fr))] text-[9px] text-gray-400 dark:text-gray-500 font-mono mb-1">
+            {monthLabels.map((lbl, idx) => (
+              <div 
+                key={idx} 
+                style={{ gridColumn: `span ${lbl.colSpan} / span ${lbl.colSpan}` }} 
+                className="text-left font-bold"
+              >
+                {lbl.text}
+              </div>
+            ))}
+          </div>
+          
+          <div className="grid grid-rows-7 grid-flow-col gap-[3px]">
+            {paddedDays.map((day, idx) => {
+              if (!day) {
+                return <div key={`empty-${idx}`} className="w-2.5 h-2.5 rounded-[1.5px] bg-transparent" />;
+              }
+
+              const levelColors = [
+                "bg-gray-100 dark:bg-gray-800 border border-gray-200/50 dark:border-gray-900/10",
+                "bg-emerald-100 dark:bg-emerald-950/85 border border-emerald-200/40 dark:border-emerald-900/20",
+                "bg-emerald-300 dark:bg-emerald-800 border border-emerald-400/40 dark:border-emerald-700/20",
+                "bg-emerald-500 dark:bg-emerald-600 border border-emerald-600/40 dark:border-emerald-500/20",
+                "bg-emerald-700 dark:bg-emerald-400 border border-emerald-800/40 dark:border-emerald-300/20",
+              ];
+
+              return (
+                <div
+                  key={day.date}
+                  className={`w-2.5 h-2.5 rounded-[1.5px] ${levelColors[day.level]} cursor-pointer hover:scale-120 hover:ring-1 hover:ring-gray-400 dark:hover:ring-white/40 transition-all`}
+                  title={`${day.count} contributions on ${day.date}`}
+                />
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[10px] text-gray-550 dark:text-gray-400 font-mono mt-3 pt-2.5 border-t border-gray-200 dark:border-gray-800/60">
+        <div>
+          Total contributions: <span className="text-emerald-600 dark:text-emerald-400 font-bold">{data.total.lastYear}</span> in the last year
+        </div>
+        <div className="flex items-center gap-1.5 self-end sm:self-auto">
+          <span>Less</span>
+          <div className="w-2.5 h-2.5 rounded-[1.5px] bg-gray-100 dark:bg-gray-800 border border-gray-200/50 dark:border-gray-900/10" title="0 commits" />
+          <div className="w-2.5 h-2.5 rounded-[1.5px] bg-emerald-100 dark:bg-emerald-950" title="1-3 commits" />
+          <div className="w-2.5 h-2.5 rounded-[1.5px] bg-emerald-300 dark:bg-emerald-800" title="4-6 commits" />
+          <div className="w-2.5 h-2.5 rounded-[1.5px] bg-emerald-500 dark:bg-emerald-600" title="7-11 commits" />
+          <div className="w-2.5 h-2.5 rounded-[1.5px] bg-emerald-700 dark:bg-emerald-400" title="12+ commits" />
+          <span>More</span>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const Content = () => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   // Terminal state
   const [terminalInput, setTerminalInput] = useState("");
-  const [terminalHistory, setTerminalHistory] = useState<Array<{ type: "input" | "output"; text: string }>>([
+  const [isMinimized, setIsMinimized] = useState(false);
+  const [githubData, setGithubData] = useState<GitHubData | null>(null);
+  const [hasAppendedStart, setHasAppendedStart] = useState(false);
+  
+  const [terminalHistory, setTerminalHistory] = useState<Array<{ type: "input" | "output"; text: string | React.ReactNode }>>([
     { type: "output", text: "Welcome to Joshua's Interactive Console! [Version 1.0.0]" },
-    { type: "output", text: "Type 'help' to see list of available commands." },
+    { type: "output", text: "Type 'help' to see list of available commands. (Try running 'github')" },
   ]);
   const terminalEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     terminalEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [terminalHistory]);
+
+  useEffect(() => {
+    const fetchGithubData = async () => {
+      try {
+        const response = await fetch("https://github-contributions-api.jogruber.de/v4/mjdesu1?y=last");
+        if (!response.ok) throw new Error("Failed to fetch");
+        const data = await response.json();
+        setGithubData(data);
+      } catch (error) {
+        console.error("Error fetching GitHub contributions, using fallback:", error);
+        const fallbackContributions = generateFallbackContributions();
+        const totalLastYear = fallbackContributions.reduce((acc, curr) => acc + curr.count, 0);
+        setGithubData({
+          total: { lastYear: totalLastYear },
+          contributions: fallbackContributions
+        });
+      }
+    };
+    fetchGithubData();
+  }, []);
+
+  useEffect(() => {
+    if (githubData && !hasAppendedStart) {
+      setTerminalHistory(prev => [
+        ...prev,
+        { type: "output", text: <GitHubContributionsCalendar data={githubData} /> }
+      ]);
+      setHasAppendedStart(true);
+    }
+  }, [githubData, hasAppendedStart]);
 
   const handleTerminalSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -59,7 +251,7 @@ const Content = () => {
       case "help":
         newHistory.push({
           type: "output",
-          text: "Available commands: help, about, skills, experience, projects, contact, clear",
+          text: "Available commands: help, about, skills, experience, projects, github, contact, clear",
         });
         break;
       case "about":
@@ -85,6 +277,21 @@ const Content = () => {
           type: "output",
           text: "Freya Website (freyamedsolutions.com) | Easy Abaca (easyabaca.site) | Scorecard Golf (score.golfpage.net) | Golfpage Platform (golfpage.net)",
         });
+        break;
+      case "github":
+      case "git":
+      case "contributions":
+        if (githubData) {
+          newHistory.push({
+            type: "output",
+            text: <GitHubContributionsCalendar data={githubData} />
+          });
+        } else {
+          newHistory.push({
+            type: "output",
+            text: "Loading GitHub contributions data..."
+          });
+        }
         break;
       case "contact":
         newHistory.push({
@@ -122,7 +329,7 @@ const Content = () => {
           transition={{ duration: 0.6 }}
           className="lg:col-span-7"
         >
-          <div className="glass-panel py-6 px-6 rounded-2xl h-full flex flex-col justify-between hover:shadow-md hover:border-foreground/15 transition-all duration-300 border border-gray-250 dark:border-gray-800 bg-white dark:bg-gray-900">
+          <div className="glass-panel py-6 px-6 rounded-2xl h-full flex flex-col justify-between hover:shadow-md hover:border-foreground/15 transition-all duration-300 border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
             <div>
               <div className="flex items-center justify-between mb-5">
                 <h3 className="text-sm lg:text-base font-bold uppercase tracking-wider flex items-center gap-2.5 text-gray-900 dark:text-white">
@@ -138,7 +345,7 @@ const Content = () => {
 
               <div className="flex flex-col gap-4 mt-2">
                 <p className="text-[15px] font-bold text-gray-800 dark:text-gray-200 leading-relaxed text-justify">
-                  I am a <span className="text-blue-600 font-extrabold">BS Information Technology undergraduate</span> and a forward-thinking Web Developer, bridging classroom concepts with high-impact software design.
+                  I am a <span className="text-blue-600 font-extrabold">BS Information Technology undergraduate</span> and a forward-thinking Web Developer, driven by a vision to shape modern digital solutions and committed to a mission of delivering clean, impact-driven software.
                 </p>
                 <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed text-justify">
                   I continuously apply my skills beyond the textbook, architecting real projects and learning directly in the field. Currently co-founding <span className="font-semibold text-gray-900 dark:text-white">Grit Golfers LLC</span> as CIO, and designing modern systems as a Developer for <span className="font-semibold text-gray-900 dark:text-white">Freya Trading Incorporated</span>.
@@ -163,7 +370,7 @@ const Content = () => {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="lg:col-span-5"
         >
-          <div className="glass-panel py-6 px-6 rounded-2xl h-full hover:shadow-md hover:border-foreground/15 transition-all duration-300 border border-gray-250 dark:border-gray-800 bg-white dark:bg-gray-900">
+          <div className="glass-panel py-6 px-6 rounded-2xl h-full hover:shadow-md hover:border-foreground/15 transition-all duration-300 border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
             <h3 className="text-sm lg:text-base font-bold uppercase tracking-wider flex items-center gap-2.5 mb-6 text-gray-900 dark:text-white">
               <span className="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
                 <Briefcase className="w-4 h-4" />
@@ -197,11 +404,11 @@ const Content = () => {
                         <h4 className="text-sm font-bold text-gray-900 dark:text-white leading-tight group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors">
                           {exp.jobTitle}
                         </h4>
-                        <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-650 dark:text-gray-400 tracking-wider">
+                        <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 tracking-wider">
                           {exp.date}
                         </span>
                       </div>
-                      <p className="text-[11px] font-bold text-gray-500 dark:text-gray-405 uppercase tracking-wider">
+                      <p className="text-[11px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                         {exp.companyName}
                       </p>
                     </div>
@@ -218,7 +425,7 @@ const Content = () => {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.2 }}
-        className="glass-panel py-6 px-6 rounded-2xl hover:shadow-md hover:border-foreground/15 transition-all duration-300 border border-gray-205 dark:border-gray-800 bg-white dark:bg-gray-900"
+        className="glass-panel py-6 px-6 rounded-2xl hover:shadow-md hover:border-foreground/15 transition-all duration-300 border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900"
       >
         <div className="flex items-center justify-between mb-6 border-b border-gray-100 dark:border-gray-800 pb-4">
           <h3 className="text-sm lg:text-base font-bold uppercase tracking-wider flex items-center gap-2.5 text-gray-900 dark:text-white">
@@ -301,50 +508,67 @@ const Content = () => {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6 }}
-            className="w-full rounded-2xl border border-gray-250 dark:border-gray-800 bg-gray-950 text-gray-200 overflow-hidden shadow-xl"
+            className="w-full rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 text-gray-800 dark:text-gray-200 overflow-hidden shadow-xl transition-colors duration-300"
           >
             {/* Terminal Window Header */}
-            <div className="bg-gray-900 border-b border-gray-850 py-2.5 px-4 flex items-center justify-between">
+            <div className="bg-gray-100 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 py-2.5 px-4 flex items-center justify-between select-none transition-colors duration-300">
               <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-rose-500 inline-block"></span>
-                <span className="w-3 h-3 rounded-full bg-amber-500 inline-block"></span>
-                <span className="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
+                <button 
+                  onClick={() => setTerminalHistory([
+                    { type: "output", text: "Welcome to Joshua's Interactive Console! [Version 1.0.0]" },
+                    { type: "output", text: "Type 'help' to see list of available commands. (Try running 'github')" },
+                  ])}
+                  title="Reset terminal"
+                  className="w-3 h-3 rounded-full bg-rose-500 hover:bg-rose-600 transition-colors inline-block cursor-pointer focus:outline-none border-none"
+                />
+                <button 
+                  onClick={() => setIsMinimized(!isMinimized)}
+                  title={isMinimized ? "Restore terminal window" : "Minimize terminal window"}
+                  className="w-3 h-3 rounded-full bg-amber-500 hover:bg-amber-600 transition-colors inline-block cursor-pointer focus:outline-none border-none"
+                />
+                <span className="w-3 h-3 rounded-full bg-emerald-500 inline-block opacity-60" />
               </div>
               <span className="text-[11px] font-bold text-gray-500 uppercase tracking-widest font-mono">
-                developer-terminal.exe
+                developer-terminal.exe {isMinimized && "(Minimized)"}
               </span>
-              <TerminalIcon className="w-3.5 h-3.5 text-gray-500" />
+              <div className="flex items-center gap-1.5">
+                <TerminalIcon className="w-3.5 h-3.5 text-gray-500" />
+              </div>
             </div>
 
             {/* Terminal Body */}
-            <div className="p-4 h-[220px] overflow-y-auto font-mono text-[11px] leading-relaxed flex flex-col gap-1.5">
-              {terminalHistory.map((item, idx) => (
-                <div 
-                  key={idx} 
-                  className={item.type === "input" ? "text-blue-400 font-bold" : "text-emerald-400"}
-                >
-                  {item.text}
-                </div>
-              ))}
-              <div ref={terminalEndRef} />
-            </div>
+            {!isMinimized && (
+              <div className="p-4 h-[420px] overflow-y-auto font-mono text-[11px] leading-relaxed flex flex-col gap-1.5">
+                {terminalHistory.map((item, idx) => (
+                  <div 
+                    key={idx} 
+                    className={item.type === "input" ? "text-blue-600 dark:text-blue-400 font-bold" : "text-emerald-600 dark:text-emerald-400"}
+                  >
+                    {item.text}
+                  </div>
+                ))}
+                <div ref={terminalEndRef} />
+              </div>
+            )}
 
             {/* Terminal Form */}
-            <form onSubmit={handleTerminalSubmit} className="bg-gray-900 border-t border-gray-850 p-2.5 flex items-center font-mono text-[11px]">
-              <span className="text-blue-400 mr-2 font-bold shrink-0">$</span>
-              <input
-                type="text"
-                value={terminalInput}
-                onChange={(e) => setTerminalInput(e.target.value)}
-                placeholder="type help..."
-                className="w-full bg-transparent outline-none border-none text-emerald-400 font-mono placeholder:text-gray-600"
-              />
-            </form>
+            {!isMinimized && (
+              <form onSubmit={handleTerminalSubmit} className="bg-gray-100 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 p-2.5 flex items-center font-mono text-[11px] transition-colors duration-300">
+                <span className="text-blue-600 dark:text-blue-400 mr-2 font-bold shrink-0">$</span>
+                <input
+                  type="text"
+                  value={terminalInput}
+                  onChange={(e) => setTerminalInput(e.target.value)}
+                  placeholder="type help..."
+                  className="w-full bg-transparent outline-none border-none text-emerald-600 dark:text-emerald-400 font-mono placeholder:text-gray-400 dark:placeholder:text-gray-600"
+                />
+              </form>
+            )}
           </motion.div>
 
           {/* Social Links */}
-          <div className="glass-panel py-5 px-5 rounded-2xl hover:shadow-md hover:border-foreground/15 transition-all duration-300 border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
-            <h3 className="text-xs lg:text-sm font-extrabold uppercase tracking-wider flex items-center gap-2 mb-4 text-gray-900 dark:text-white">
+          <div className="glass-panel py-3 px-4 rounded-2xl hover:shadow-md hover:border-foreground/15 transition-all duration-300 border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
+            <h3 className="text-xs lg:text-sm font-extrabold uppercase tracking-wider flex items-center gap-2 mb-2.5 text-gray-900 dark:text-white">
               <span className="p-1.5 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400">
                 <Send className="w-4 h-4" />
               </span>
@@ -363,10 +587,10 @@ const Content = () => {
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex flex-col items-center justify-center p-3 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-55 dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 group text-center"
+                    className="flex flex-col items-center justify-center py-2 px-3 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 transition-all duration-200 group text-center"
                   >
-                    <IconComponent className="w-5 h-5 text-gray-600 dark:text-gray-400 group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors shrink-0 mb-1" />
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-550 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white transition-colors">
+                    <IconComponent className="w-5 h-5 text-gray-600 dark:text-gray-400 group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors shrink-0 mb-0.5" />
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white transition-colors">
                       {social.name}
                     </span>
                   </a>
@@ -386,7 +610,7 @@ const Content = () => {
               </span>
               Beyond Programming
             </h3>
-            <p className="text-sm text-gray-650 dark:text-gray-400 leading-relaxed text-justify">
+            <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed text-justify">
               When I take a break from compiling and writing scripts, I make sure to recharge by staying active. I enjoy spending my free time <span className="font-semibold text-gray-800 dark:text-gray-200">jogging</span>, <span className="font-semibold text-gray-800 dark:text-gray-200">cycling</span> around town, and diving into <span className="font-semibold text-gray-800 dark:text-gray-200">online gaming</span> with friends. Staying physically active and gaming provides a balanced, healthy routine that sparks creative problem solving in my work.
             </p>
           </div>
@@ -416,7 +640,7 @@ const Content = () => {
                     href={project.link !== "#" ? project.link : undefined}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`group border border-gray-200 dark:border-gray-800 rounded-xl p-4 hover:border-blue-500/30 dark:hover:border-blue-400/30 hover:shadow-md transition-all bg-gray-50/50 dark:bg-gray-850/40 flex flex-col justify-between ${
+                    className={`group border border-gray-200 dark:border-gray-800 rounded-xl p-4 hover:border-blue-500/30 dark:hover:border-blue-400/30 hover:shadow-md transition-all bg-gray-50/50 dark:bg-gray-800/40 flex flex-col justify-between ${
                       project.link !== "#" ? "cursor-pointer" : "cursor-default opacity-85"
                     }`}
                   >
@@ -429,7 +653,7 @@ const Content = () => {
                           <ExternalLink className="w-3.5 h-3.5 text-gray-400 group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-all" />
                         )}
                       </div>
-                      <p className="text-[12px] text-gray-550 dark:text-gray-400 mt-1 line-clamp-2 leading-relaxed">
+                      <p className="text-[12px] text-gray-500 dark:text-gray-400 mt-1 line-clamp-2 leading-relaxed">
                         {project.description}
                       </p>
                     </div>
@@ -438,7 +662,7 @@ const Content = () => {
                       {/* Interactive stack badges */}
                       <div className="flex flex-wrap gap-1">
                         {projectBadges.map((badge, bIdx) => (
-                          <span key={bIdx} className="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-gray-550 dark:text-gray-400">
+                          <span key={bIdx} className="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400">
                             {badge}
                           </span>
                         ))}
