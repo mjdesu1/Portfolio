@@ -1,37 +1,27 @@
-import { motion } from "framer-motion";
-import { Sun, Moon } from "lucide-react";
 import { useTheme } from "@/hooks/use-theme";
 
-const ToggleMode = () => {
-  const { theme, setTheme } = useTheme();
+export default function ToggleMode() {
+  const { theme, toggleTheme } = useTheme();
   const isDark = theme === "dark";
 
   return (
-    <div className="absolute right-4 sm:right-10 lg:right-16 top-4 sm:top-8 lg:top-12 z-50">
-      <button
-        onClick={() => setTheme(isDark ? "light" : "dark")}
-        className="w-11 h-11 rounded-2xl glass-panel flex items-center justify-center cursor-pointer hover:border-foreground/30 hover:shadow-md active:scale-95 transition-all duration-300 relative overflow-hidden"
-        aria-label="Toggle theme"
-      >
-        <motion.div
-          initial={false}
-          animate={{ rotate: isDark ? 90 : 0, scale: isDark ? 0 : 1 }}
-          transition={{ duration: 0.35, ease: "backOut" }}
-          className="absolute text-amber-500"
-        >
-          <Sun className="w-5 h-5 fill-amber-500/20" />
-        </motion.div>
-        <motion.div
-          initial={false}
-          animate={{ rotate: isDark ? 0 : -90, scale: isDark ? 1 : 0 }}
-          transition={{ duration: 0.35, ease: "backOut" }}
-          className="absolute text-violet-400"
-        >
-          <Moon className="w-5 h-5 fill-violet-400/20" />
-        </motion.div>
-      </button>
-    </div>
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+      title={isDark ? "Polarity: Black / White (Switch to W/B)" : "Polarity: White / Black (Switch to B/W)"}
+      className="h-9 px-2.5 border border-border bg-background text-foreground hover:bg-foreground hover:text-background transition-colors flex items-center justify-center gap-1.5 font-mono text-[10px] font-bold tracking-[0.18em] uppercase cursor-pointer"
+    >
+      <span
+        aria-hidden="true"
+        className="inline-block w-3 h-3 rounded-full border border-current"
+        style={{
+          background: isDark
+            ? "linear-gradient(90deg, currentColor 50%, transparent 50%)"
+            : "linear-gradient(90deg, transparent 50%, currentColor 50%)",
+        }}
+      />
+      <span>{isDark ? "B/W" : "W/B"}</span>
+    </button>
   );
-};
-
-export default ToggleMode;
+}

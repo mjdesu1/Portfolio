@@ -16,6 +16,7 @@ export default defineConfig({
         ref: true,
         svgo: false,
         titleProp: true,
+        runtimeConfig: false,
       },
     }),
   ],

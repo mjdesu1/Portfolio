@@ -3,114 +3,111 @@ import ProfileImage from "../assets/images/profile.png";
 import ProfileImageHover from "../assets/images/profile1.png";
 import { ReactComponent as VerifiedCheck } from "../assets/svg/verified-check.svg";
 import { ReactComponent as Location } from "../assets/svg/location.svg";
-import { IoNewspaperOutline } from "react-icons/io5";
-import { FaAngleRight, FaCertificate } from "react-icons/fa";
 import { personalLinks } from "../constants/personal";
 import AchievementButton from "./AchievementButton";
-import { motion } from "framer-motion";
+import { ArrowUpRight, FileText, Award } from "lucide-react";
 
-const Header = () => {
+export default function Header() {
   const [isHovered, setIsHovered] = useState(false);
 
   return (
-    <header className="w-full h-auto pt-10 lg:pt-16 pb-6 relative overflow-visible">
-      {/* Decorative top ambient glow */}
-      <div className="absolute top-0 left-1/4 w-72 h-72 bg-gradient-to-r from-blue-500/10 to-violet-500/10 rounded-full blur-3xl pointer-events-none -z-10" />
+    <header
+      id="origin"
+      data-chapter="0"
+      className="w-full border-b border-border px-6 sm:px-10 lg:px-12 pt-10 pb-12"
+    >
+      {/* Eyebrow Telemetry */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-border/60 font-mono text-[10px] tracking-[0.22em] uppercase text-muted-foreground">
+        <div className="flex items-center gap-2">
+          <span className="font-bold text-foreground">00 // HOME</span>
+          <span>—</span>
+          <Location className="w-3.5 h-3.5 text-foreground shrink-0" aria-hidden="true" />
+          <span>Libertad, Bunawan, Agusan del Sur, PH</span>
+        </div>
+        <div className="flex items-center gap-1.5 text-foreground font-bold">
+          <VerifiedCheck className="w-3.5 h-3.5 fill-current shrink-0" aria-hidden="true" />
+          <span>VERIFIED DEVELOPER</span>
+        </div>
+      </div>
 
-      <div className="flex flex-col sm:flex-row items-center sm:items-start gap-8 lg:gap-10">
-        {/* Profile Image Container */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="relative w-36 h-36 sm:w-28 sm:h-28 lg:w-32 lg:h-32 xl:w-38 xl:h-38 flex-shrink-0 group"
+      {/* Monumental Display Masthead */}
+      <div className="py-8 lg:py-10">
+        <h1 className="font-display text-[clamp(2.6rem,6.4vw,5.4rem)] font-extrabold uppercase tracking-[-0.045em] leading-[0.88] text-foreground">
+          Michael Joshua
+          <span className="block">B. Paloa</span>
+        </h1>
+      </div>
+
+      {/* Asymmetric Portrait + Role Manifesto Strip */}
+      <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 pt-6 border-t border-border/60 items-start">
+        {/* Monochrome Architectural Portrait */}
+        <div
+          className="sm:col-span-4 lg:col-span-3 relative aspect-square max-w-[168px] w-full border border-border bg-surface overflow-hidden group cursor-pointer"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
           onTouchStart={() => setIsHovered(true)}
           onTouchEnd={() => setIsHovered(false)}
         >
-          {/* Animated gradient ring */}
-          <div className="absolute inset-0 bg-gradient-to-tr from-blue-500 via-indigo-500 to-blue-600 rounded-3xl blur-[1.5px] opacity-70 group-hover:opacity-100 transition-opacity duration-500" />
-          
-          <div className="absolute inset-[3px] bg-background rounded-[21px] overflow-hidden shadow-xl">
-            <img
-              src={ProfileImage}
-              alt="Profile"
-              className={`absolute inset-0 w-full h-full object-cover transition-all duration-500 ease-in-out ${
-                isHovered ? "opacity-0 scale-105" : "opacity-100 scale-100"
-              }`}
-            />
-            <img
-              src={ProfileImageHover}
-              alt="Profile Hover"
-              className={`absolute inset-0 w-full h-full object-cover transition-all duration-500 ease-in-out ${
-                isHovered ? "opacity-100 scale-100" : "opacity-0 scale-95"
-              }`}
-            />
+          <img
+            src={ProfileImage}
+            alt="Michael Joshua B. Paloa"
+            className={`absolute inset-0 w-full h-full object-cover transition-all duration-500 ${
+              isHovered ? "opacity-0 scale-105" : "opacity-100 scale-100"
+            }`}
+          />
+          <img
+            src={ProfileImageHover}
+            alt="Michael Joshua B. Paloa alternate portrait"
+            className={`absolute inset-0 w-full h-full object-cover transition-all duration-500 ${
+              isHovered ? "opacity-100 scale-100" : "opacity-0 scale-95"
+            }`}
+          />
+          <span
+            aria-hidden="true"
+            className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 bg-background/90 border border-border font-mono text-[8px] tracking-[0.2em] uppercase"
+          >
+            {isHovered ? "ALT.02" : "ID.01"}
+          </span>
+        </div>
+
+        {/* Manifesto & Stark Actions */}
+        <div className="sm:col-span-8 lg:col-span-9 flex flex-col justify-between gap-6">
+          <div className="space-y-2">
+            <p className="font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-foreground">
+              Front-End Developer <span className="text-muted-foreground">/</span> Web Developer
+            </p>
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl">
+              BS Information Technology undergraduate &amp; CIO / Co-Founder at{" "}
+              <span className="text-foreground font-semibold">Grit Golfers LLC</span>, engineering
+              monochrome-grade digital architecture and production systems for{" "}
+              <span className="text-foreground font-semibold">Freya Trading Incorporated</span>.
+            </p>
           </div>
-        </motion.div>
 
-        {/* Profile Text & Actions */}
-        <div className="flex flex-col items-center sm:items-start gap-3.5 flex-1 min-w-0 text-center sm:text-left">
-          <motion.div 
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="flex flex-col items-center sm:items-start gap-2 w-full"
-          >
-            <div className="flex items-center justify-center sm:justify-start gap-2.5 w-full">
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white leading-none">
-                Michael Joshua B. Paloa
-              </h1>
-              <div className="relative group shrink-0">
-                <VerifiedCheck className="w-5 h-5 text-blue-500 fill-blue-500 dark:text-blue-400 dark:fill-blue-400 animate-pulse" />
-                <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 bg-gray-900 text-white text-[10px] py-1 px-2.5 rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-50">
-                  Verified Developer
-                </span>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-1.5 text-xs lg:text-sm font-semibold text-gray-500 dark:text-gray-400">
-              <Location className="w-4 h-4 text-blue-500 dark:text-blue-400 shrink-0" />
-              <span>Libertad, Bunawan, Agusan del Sur, Philippines</span>
-            </div>
-
-            <h2 className="text-base lg:text-lg font-semibold text-gray-800 dark:text-gray-300 mt-0.5 flex flex-wrap items-center justify-center sm:justify-start gap-2">
-              <span className="text-gradient-primary font-bold">Front-end Developer</span>
-              <span className="text-gray-300 dark:text-gray-700">|</span>
-              <span className="text-gray-600 dark:text-gray-400 font-semibold">Web Developer</span>
-            </h2>
-          </motion.div>
-
-          <motion.div 
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex flex-wrap items-center justify-center sm:justify-start mt-3 gap-3.5 w-full"
-          >
+          <div className="flex flex-wrap items-center gap-3">
             <a
               href={personalLinks.resume}
               target="_blank"
               rel="noopener noreferrer"
-              className="h-10 px-5 bg-gray-900 hover:bg-black dark:bg-white dark:hover:bg-gray-100 text-white dark:text-gray-900 font-bold text-xs lg:text-sm rounded-xl transition-all flex items-center gap-2 shadow-md hover:-translate-y-0.5 active:translate-y-0"
+              className="h-10 px-5 bg-foreground text-background hover:bg-background hover:text-foreground border border-foreground transition-colors flex items-center gap-2 font-mono text-[11px] font-bold tracking-[0.16em] uppercase"
             >
-              <IoNewspaperOutline className="w-4 h-4" />
-              Resume
-              <FaAngleRight className="w-3.5 h-3.5" />
+              <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Resume</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
+
             <a
-              href="#"
-              className="h-10 px-5 border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 font-bold text-xs lg:text-sm rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800/50 hover:border-gray-400 dark:hover:border-gray-600 transition-all flex items-center gap-2 shadow-sm hover:-translate-y-0.5 active:translate-y-0"
+              href="#chronicle"
+              className="h-10 px-4 border border-border bg-background text-foreground hover:bg-foreground hover:text-background transition-colors flex items-center gap-2 font-mono text-[11px] font-bold tracking-[0.16em] uppercase"
             >
-              <FaCertificate className="w-4 h-4 text-blue-500 dark:text-blue-400" />
-              Certificates
+              <Award className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Certificates</span>
             </a>
+
             <AchievementButton />
-          </motion.div>
+          </div>
         </div>
       </div>
     </header>
   );
-};
-
-export default Header;
+}
