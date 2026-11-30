@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Header from "./components/Header";
 import Content from "./components/Content";
 import MonolithStage from "./components/MonolithStage";
@@ -24,6 +24,16 @@ function MonolithShell() {
 
   const manualNavUntilRef = useRef(0);
   const horizontalProgressRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const previousScrollRestoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+    window.scrollTo({ top: 0, behavior: "auto" });
+
+    return () => {
+      window.history.scrollRestoration = previousScrollRestoration;
+    };
+  }, []);
 
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-chapter]"));

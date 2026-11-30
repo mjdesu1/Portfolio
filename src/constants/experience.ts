@@ -2,14 +2,8 @@ import type { Experience } from "../types";
 
 export const experienceData: Experience[] = [
   {
-    companyName: "Freya Trading Incorporated",
-    jobTitle: "Developer",
-    date: "2026",
-    current: true,
-  },
-  {
     companyName: "Grit Golfers LLC",
-    jobTitle: "CIO & Co-Founder",
+    jobTitle: "CIO & Co-Founder / System Design Lead",
     date: "2026",
     current: true,
   },
@@ -20,15 +14,15 @@ export const experienceData: Experience[] = [
     current: true,
   },
   {
-    companyName: "Self-Driven Learning",
-    jobTitle: "TypeScript & React Developer",
-    date: "2026",
+    companyName: "Freya Trading Incorporated",
+    jobTitle: "Full Stack Developer",
+    date: "2025",
     current: true,
   },
   {
     companyName: "Grit Golfers LLC",
     jobTitle: "UI/UX Designer (Figma)",
-    date: "2025",
+    date: "2024",
     current: false,
   },
 ];

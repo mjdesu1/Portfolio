@@ -8,21 +8,20 @@ export const projects: Projects[] = [
     domainName: "freyamedsolutions.com",
   },
   {
-    title: "Easy Abaca",
-    description: "Modern abaca fiber management system",
-    link: "https://easyabaca.site/",
-    domainName: "easyabaca.site",
-  },
-  {
     title: "Scorecard Golf",
-    description: "Digital scorecard for golfers to track game scores and view live leaderboards",
-    link: "https://score.golfpage.net/",
-    domainName: "score.golfpage.net",
+    description: "Currently in beta testing — a digital scorecard for golfers to track scores and view live leaderboards",
+    status: "beta",
   },
   {
     title: "Golfpage Platform",
-    description: "Official platform for Grit Golfers LLC based in Indiana, USA",
-    link: "https://golfpage.net/",
-    domainName: "golfpage.net",
+    description: "Currently in beta testing — an exclusive Grit Golfers LLC platform for investors",
+    status: "beta",
+  },
+  {
+    title: "Amberluxx",
+    description: "Ongoing travel and tours platform",
+    link: "https://travel-tours-r9l9.vercel.app/",
+    domainName: "Travel & Tours",
+    status: "ongoing",
   },
 ];

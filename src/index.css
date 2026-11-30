@@ -33,27 +33,17 @@
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
-  /* Raw strict-achromatic monochrome tokens (zero chroma) */
   --mono-bg-light: oklch(0.985 0 0);
-  --mono-bg-dark: oklch(0.08 0 0);
   --mono-fg-light: oklch(0.11 0 0);
-  --mono-fg-dark: oklch(0.96 0 0);
   --mono-surface-light: oklch(0.95 0 0);
-  --mono-surface-dark: oklch(0.13 0 0);
   --mono-muted-light: oklch(0.92 0 0);
-  --mono-muted-dark: oklch(0.18 0 0);
   --mono-muted-fg-light: oklch(0.42 0 0);
-  --mono-muted-fg-dark: oklch(0.64 0 0);
   --mono-border-light: oklch(0.84 0 0);
-  --mono-border-dark: oklch(0.24 0 0);
   --mono-scrollbar-thumb-light: oklch(0.32 0 0);
-  --mono-scrollbar-thumb-dark: oklch(0.72 0 0);
   --mono-scrollbar-track-light: oklch(0.94 0 0);
-  --mono-scrollbar-track-dark: oklch(0.12 0 0);
 
-  /* Fallback tokens for browsers without light-dark() */
   --background: var(--mono-bg-light);
   --foreground: var(--mono-fg-light);
   --surface: var(--mono-surface-light);
@@ -62,52 +52,6 @@
   --border: var(--mono-border-light);
   --scrollbar-thumb: var(--mono-scrollbar-thumb-light);
   --scrollbar-track: var(--mono-scrollbar-track-light);
-
-  @media (prefers-color-scheme: dark) {
-    --background: var(--mono-bg-dark);
-    --foreground: var(--mono-fg-dark);
-    --surface: var(--mono-surface-dark);
-    --muted: var(--mono-muted-dark);
-    --muted-foreground: var(--mono-muted-fg-dark);
-    --border: var(--mono-border-dark);
-    --scrollbar-thumb: var(--mono-scrollbar-thumb-dark);
-    --scrollbar-track: var(--mono-scrollbar-track-dark);
-  }
-
-  &:has(> head > meta[name="color-scheme"][content="dark"]) {
-    color-scheme: dark;
-    --background: var(--mono-bg-dark);
-    --foreground: var(--mono-fg-dark);
-    --surface: var(--mono-surface-dark);
-    --muted: var(--mono-muted-dark);
-    --muted-foreground: var(--mono-muted-fg-dark);
-    --border: var(--mono-border-dark);
-    --scrollbar-thumb: var(--mono-scrollbar-thumb-dark);
-    --scrollbar-track: var(--mono-scrollbar-track-dark);
-  }
-
-  &:has(> head > meta[name="color-scheme"][content="light"]) {
-    color-scheme: light;
-    --background: var(--mono-bg-light);
-    --foreground: var(--mono-fg-light);
-    --surface: var(--mono-surface-light);
-    --muted: var(--mono-muted-light);
-    --muted-foreground: var(--mono-muted-fg-light);
-    --border: var(--mono-border-light);
-    --scrollbar-thumb: var(--mono-scrollbar-thumb-light);
-    --scrollbar-track: var(--mono-scrollbar-track-light);
-  }
-
-  @supports (color: light-dark(white, black)) {
-    --background: light-dark(var(--mono-bg-light), var(--mono-bg-dark));
-    --foreground: light-dark(var(--mono-fg-light), var(--mono-fg-dark));
-    --surface: light-dark(var(--mono-surface-light), var(--mono-surface-dark));
-    --muted: light-dark(var(--mono-muted-light), var(--mono-muted-dark));
-    --muted-foreground: light-dark(var(--mono-muted-fg-light), var(--mono-muted-fg-dark));
-    --border: light-dark(var(--mono-border-light), var(--mono-border-dark));
-    --scrollbar-thumb: light-dark(var(--mono-scrollbar-thumb-light), var(--mono-scrollbar-thumb-dark));
-    --scrollbar-track: light-dark(var(--mono-scrollbar-track-light), var(--mono-scrollbar-track-dark));
-  }
 
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   scrollbar-width: thin;

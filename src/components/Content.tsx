@@ -309,7 +309,7 @@ export default function Content({
       case "about":
         newHistory.push({
           type: "output",
-          text: "Joshua Paloa is an IT undergrad & web developer co-founding Grit Golfers LLC (CIO) & developing for Freya Trading Incorporated.",
+          text: "Joshua Paloa is an entrepreneur & web developer co-founding Grit Golfers LLC (CIO) & developing for Freya Trading Incorporated.",
         });
         break;
       case "skills":
@@ -321,13 +321,13 @@ export default function Content({
       case "experience":
         newHistory.push({
           type: "output",
-          text: "Developer @ Freya Trading Incorporated (2026) | CIO & Co-Founder @ Grit Golfers LLC (2026) | Frontend Developer @ Grit Golfers LLC (2026) | TS & React Developer (2026) | UI/UX @ Grit Golfers LLC (2025).",
+          text: "CIO, Co-Founder & System Design Lead @ Grit Golfers LLC (2026) | Frontend Developer @ Grit Golfers LLC (2026) | Full Stack Developer @ Freya Trading Incorporated (2025) | UI/UX Designer @ Grit Golfers LLC (2024).",
         });
         break;
       case "projects":
         newHistory.push({
           type: "output",
-          text: "Freya Website (freyamedsolutions.com) | Easy Abaca (easyabaca.site) | Scorecard Golf (score.golfpage.net) | Golfpage Platform (golfpage.net)",
+          text: "Freya Website (freyamedsolutions.com) | Scorecard Golf (beta testing) | Golfpage Platform (beta testing) | Amberluxx — Travel & Tours (ongoing)",
         });
         break;
       case "github":
@@ -394,13 +394,13 @@ export default function Content({
       >
         <div className="flex items-center justify-between mb-8 pb-3 border-b border-border/60 font-mono text-[10px] tracking-[0.22em] uppercase">
           <span className="font-bold">01 // ABOUT</span>
-          <span className="text-muted-foreground">UNDERGRAD / INNOVATOR</span>
+          <span className="text-muted-foreground">INNOVATOR</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           <div className="md:col-span-7 space-y-4">
             <p className="text-lg sm:text-xl font-semibold leading-snug tracking-tight">
-              BS Information Technology undergraduate shaping high-contrast digital products and
+              Entrepreneur shaping high-contrast digital products and
               impact-driven web systems.
             </p>
             <p className="text-sm text-muted-foreground leading-relaxed">
@@ -409,10 +409,6 @@ export default function Content({
               <span className="text-foreground font-semibold">Grit Golfers LLC</span> as CIO, and
               designing modern systems as a Developer for{" "}
               <span className="text-foreground font-semibold">Freya Trading Incorporated</span>.
-            </p>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              My workflow pairs <span className="text-foreground font-semibold">React, TypeScript, and Node.js</span>{" "}
-              with modern AI engineering tooling to keep software minimal, stable, and built to scale.
             </p>
           </div>
 
@@ -423,7 +419,7 @@ export default function Content({
             </div>
             <div className="p-3.5 flex justify-between gap-3">
               <span className="text-muted-foreground uppercase tracking-[0.14em]">STATUS</span>
-              <span className="font-bold text-right">Open for Freelance</span>
+              <span className="font-bold text-right">CIO</span>
             </div>
             <div className="p-3.5 space-y-1.5">
               <span className="text-muted-foreground uppercase tracking-[0.14em] block">
@@ -547,11 +543,14 @@ export default function Content({
         <div className="border-t border-border divide-y divide-border">
           {projects.map((project, index) => {
             const idxStr = String(index + 1).padStart(2, "0");
-            const badges = ["React", "Vite.ts", "MUI", "TypeScript"];
             return (
               <a
                 key={index}
-                href={project.link !== "#" ? project.link : undefined}
+                href={
+                  project.status === "beta" || !project.link || project.link === "#"
+                    ? undefined
+                    : project.link
+                }
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group grid grid-cols-12 gap-4 py-6 px-3 hover:bg-foreground hover:text-background transition-colors items-start"
@@ -565,30 +564,41 @@ export default function Content({
                     <h3 className="font-display text-lg sm:text-xl font-extrabold tracking-tight">
                       {project.title}
                     </h3>
-                    <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-muted-foreground group-hover:text-background/75">
-                      {project.domainName}
-                    </span>
+                    {project.domainName && (
+                      <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-muted-foreground group-hover:text-background/75">
+                        {project.domainName}
+                      </span>
+                    )}
                   </div>
                   <p className="text-xs sm:text-sm text-muted-foreground group-hover:text-background/85 leading-relaxed">
                     {project.description}
                   </p>
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {badges.map((badge, bIdx) => (
-                      <span
-                        key={bIdx}
-                        className="font-mono text-[9px] uppercase tracking-[0.14em] px-2 py-0.5 border border-border group-hover:border-background/40"
-                      >
-                        {badge}
-                      </span>
-                    ))}
-                  </div>
                 </div>
 
                 <div className="col-span-2 sm:col-span-4 flex justify-end items-center h-full">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] hidden sm:inline mr-2">
-                    LAUNCH
-                  </span>
-                  <ArrowUpRight className="w-5 h-5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  {project.status === "beta" ? (
+                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] border border-border px-2 py-1">
+                      BETA / INVESTORS
+                    </span>
+                  ) : project.status === "ongoing" ? (
+                    <>
+                      <span className="font-mono text-[10px] uppercase tracking-[0.18em] hidden sm:inline mr-2 border border-border px-2 py-1">
+                        ONGOING
+                      </span>
+                      <ArrowUpRight className="w-5 h-5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </>
+                  ) : project.link && project.link !== "#" ? (
+                    <>
+                      <span className="font-mono text-[10px] uppercase tracking-[0.18em] hidden sm:inline mr-2">
+                        LAUNCH
+                      </span>
+                      <ArrowUpRight className="w-5 h-5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </>
+                  ) : (
+                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] border border-border px-2 py-1">
+                      ONGOING
+                    </span>
+                  )}
                 </div>
               </a>
             );
@@ -738,22 +748,35 @@ export default function Content({
             const frameLabel = `FRAME.${String(index + 1).padStart(2, "0")}${
               item.title ? ` // ${item.title}` : ""
             }`;
+            const showFrameLabel = index === 0;
+            if (!item.imgSrc) {
+              return (
+                <div
+                  key={item.id}
+                  className="snap-start shrink-0 w-[68%] sm:w-[42%] md:w-[32%] aspect-[4/5] border border-border bg-surface"
+                  aria-hidden="true"
+                />
+              );
+            }
+            const imgSrc = item.imgSrc;
             return (
               <button
                 key={item.id}
                 type="button"
-                onClick={() => openLightbox(item.imgSrc, frameLabel)}
+                onClick={() => openLightbox(imgSrc, showFrameLabel ? frameLabel : "")}
                 className="snap-start shrink-0 w-[68%] sm:w-[42%] md:w-[32%] aspect-[4/5] border border-border bg-surface relative overflow-hidden group cursor-pointer text-left"
               >
                 <img
-                  src={item.imgSrc}
+                  src={imgSrc}
                   alt={item.title || `Gallery frame ${index + 1}`}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-x-0 bottom-0 p-3 bg-background/90 border-t border-border flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em]">
-                  <span className="truncate font-bold">{frameLabel}</span>
-                  <span className="shrink-0 ml-2">EXPAND ↗</span>
-                </div>
+                {showFrameLabel && (
+                  <div className="absolute inset-x-0 bottom-0 p-3 bg-background/90 border-t border-border flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em]">
+                    <span className="truncate font-bold">{frameLabel}</span>
+                    <span className="shrink-0 ml-2">EXPAND ↗</span>
+                  </div>
+                )}
               </button>
             );
           })}

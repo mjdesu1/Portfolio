@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import ToggleMode from "./ToggleMode";
 
 interface MonolithStageProps {
   activeChapter: number;
@@ -28,7 +27,7 @@ const NAV_SECTIONS: NavSection[] = [
   { key: "Nav_01_Dossier", num: "01", title: "ABOUT", subtitle: "BIO & FOCUS", chapterId: "dossier" },
   { key: "Nav_02_Chronicle", num: "02", title: "EXPERIENCE", subtitle: "WORK TIMELINE", chapterId: "chronicle" },
   { key: "Nav_03_Arsenal", num: "03", title: "STACK", subtitle: "TECH & TOOLS", chapterId: "arsenal" },
-  { key: "Nav_04_Works", num: "04", title: "PROJECTS", subtitle: "4 LIVE APPS", chapterId: "works" },
+  { key: "Nav_04_Works", num: "04", title: "PROJECTS", subtitle: "DEPLOYMENTS + ONGOING", chapterId: "works" },
   { key: "Nav_05_Terminal", num: "05", title: "TERMINAL", subtitle: "CLI & GITHUB", chapterId: "terminal" },
   { key: "Nav_06_Archive", num: "06", title: "GALLERY", subtitle: "PHOTO ARCHIVE", chapterId: "archive" },
 ];
@@ -552,21 +551,12 @@ export default function MonolithStage({
       <div className="relative z-20 border-b border-border/70 bg-background/85 backdrop-blur-xs">
         <div className="flex items-center justify-between gap-2 px-4 py-2.5 font-mono text-[10px] tracking-[0.18em] uppercase">
           <div className="flex items-center gap-2 min-w-0">
-            <button
-              type="button"
-              onClick={() => onSelectChapter("origin", 0)}
-              className="px-2 py-1 bg-foreground text-background font-display text-[10px] font-extrabold tracking-tight cursor-pointer shrink-0"
-              title="Jump to 00 HOME"
-            >
-              MJP
-            </button>
             <span className="font-bold truncate">3D NAVIGATOR</span>
           </div>
           <div className="flex items-center gap-2 shrink-0">
             <span className="font-bold text-foreground hidden sm:inline">
               {currentSection.num} // {currentSection.title}
             </span>
-            <ToggleMode />
           </div>
         </div>
         <p className="px-4 pb-2.5 font-mono text-[10px] text-muted-foreground leading-snug border-t border-border/40 pt-2">

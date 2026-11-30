@@ -25,12 +25,13 @@ export interface devOpsCloudSkills {
 export interface Projects {
   title: string;
   description: string;
-  link: string;
-  domainName: string;
+  link?: string;
+  domainName?: string;
+  status?: "ongoing" | "beta";
 }
 
 export interface GalleryItem {
   id: number;
-  imgSrc: string;
+  imgSrc?: string;
   title?: string;
 }
