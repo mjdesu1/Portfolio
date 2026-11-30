@@ -195,13 +195,14 @@ export default function Content({
     { type: "output", text: "AXIS-CLI v2.0 // Interactive Console Ready" },
     { type: "output", text: "Type 'help' for commands (try 'github', 'fan', or 'wireframe')." },
   ]);
-  const terminalEndRef = useRef<HTMLDivElement>(null);
+  const terminalViewportRef = useRef<HTMLDivElement>(null);
+  const hasInteractedWithTerminalRef = useRef(false);
 
   useEffect(() => {
-    if (hasAppendedStart) {
-      terminalEndRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-  }, [terminalHistory, hasAppendedStart]);
+    if (!hasInteractedWithTerminalRef.current) return;
+    const viewport = terminalViewportRef.current;
+    viewport?.scrollTo({ top: viewport.scrollHeight, behavior: "smooth" });
+  }, [terminalHistory]);
 
   useEffect(() => {
     const fetchGithubData = async () => {
@@ -296,6 +297,7 @@ export default function Content({
     const cmd = terminalInput.trim();
     if (!cmd) return;
 
+    hasInteractedWithTerminalRef.current = true;
     const cleanCmd = cmd.toLowerCase();
     const newHistory = [...terminalHistory, { type: "input" as const, text: `$ ${cmd}` }];
 
@@ -448,18 +450,18 @@ export default function Content({
           {experienceData.map((exp, index) => (
             <div
               key={index}
-              className="grid grid-cols-12 gap-3 py-4 px-2 hover:bg-foreground hover:text-background transition-colors group items-center"
+              className="grid grid-cols-12 gap-x-3 gap-y-2 py-4 px-2 hover:bg-foreground hover:text-background transition-colors group items-center"
             >
-              <div className="col-span-3 sm:col-span-2 font-mono text-xs font-bold tracking-[0.15em]">
+              <div className="col-span-3 sm:col-span-2 min-w-0 font-mono text-xs font-bold tracking-[0.15em]">
                 {exp.date}
               </div>
-              <div className="col-span-9 sm:col-span-5 font-semibold text-sm sm:text-base">
+              <div className="col-span-9 sm:col-span-5 min-w-0 break-words font-semibold text-sm sm:text-base">
                 {exp.jobTitle}
               </div>
-              <div className="col-span-8 sm:col-span-3 font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground group-hover:text-background/80">
+              <div className="col-span-8 sm:col-span-3 min-w-0 break-words font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground group-hover:text-background/80">
                 {exp.companyName}
               </div>
-              <div className="col-span-4 sm:col-span-2 text-right font-mono text-[10px] font-bold tracking-[0.18em] uppercase">
+              <div className="col-span-4 sm:col-span-2 min-w-0 whitespace-nowrap text-right font-mono text-[10px] font-bold tracking-[0.12em] sm:tracking-[0.18em] uppercase">
                 {exp.current ? "● ACTIVE" : "ARCHIVED"}
               </div>
             </div>
@@ -553,31 +555,31 @@ export default function Content({
                 }
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group grid grid-cols-12 gap-4 py-6 px-3 hover:bg-foreground hover:text-background transition-colors items-start"
+                className="group grid grid-cols-12 gap-x-3 gap-y-3 py-5 px-2 sm:gap-4 sm:py-6 sm:px-3 hover:bg-foreground hover:text-background transition-colors items-start"
               >
-                <div className="col-span-2 sm:col-span-1 font-display text-xl sm:text-2xl font-extrabold leading-none">
+                <div className="col-span-2 sm:col-span-1 min-w-0 font-display text-xl sm:text-2xl font-extrabold leading-none">
                   {idxStr}
                 </div>
 
-                <div className="col-span-8 sm:col-span-7 space-y-2">
+                <div className="col-span-10 sm:col-span-7 min-w-0 space-y-2">
                   <div className="flex flex-wrap items-baseline gap-3">
-                    <h3 className="font-display text-lg sm:text-xl font-extrabold tracking-tight">
+                    <h3 className="min-w-0 break-words font-display text-lg sm:text-xl font-extrabold tracking-tight">
                       {project.title}
                     </h3>
                     {project.domainName && (
-                      <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-muted-foreground group-hover:text-background/75">
+                      <span className="break-all font-mono text-[10px] tracking-[0.14em] uppercase text-muted-foreground group-hover:text-background/75">
                         {project.domainName}
                       </span>
                     )}
                   </div>
-                  <p className="text-xs sm:text-sm text-muted-foreground group-hover:text-background/85 leading-relaxed">
+                  <p className="break-words text-xs sm:text-sm text-muted-foreground group-hover:text-background/85 leading-relaxed">
                     {project.description}
                   </p>
                 </div>
 
-                <div className="col-span-2 sm:col-span-4 flex justify-end items-center h-full">
+                <div className="col-span-10 col-start-3 sm:col-span-4 sm:col-start-auto flex justify-start sm:justify-end items-center min-w-0">
                   {project.status === "beta" ? (
-                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] border border-border px-2 py-1">
+                    <span className="max-w-full break-words font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.18em] border border-border px-2 py-1">
                       BETA / INVESTORS
                     </span>
                   ) : project.status === "ongoing" ? (
@@ -618,8 +620,8 @@ export default function Content({
         </div>
 
         <div className="border border-foreground bg-background text-foreground overflow-hidden">
-          <div className="bg-surface border-b border-border px-4 py-2.5 flex items-center justify-between font-mono text-[10px] tracking-[0.18em] uppercase">
-            <div className="flex items-center gap-3">
+          <div className="bg-surface border-b border-border px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.18em] uppercase">
+            <div className="flex shrink-0 items-center gap-2 sm:gap-3">
               <button
                 type="button"
                 onClick={() =>
@@ -640,13 +642,16 @@ export default function Content({
                 {isMinimized ? "OPEN" : "MIN"}
               </button>
             </div>
-            <span className="font-bold">developer-terminal.exe</span>
+            <span className="min-w-0 truncate text-center font-bold">developer-terminal.exe</span>
             <TerminalIcon className="w-3.5 h-3.5" aria-hidden="true" />
           </div>
 
           {!isMinimized && (
             <>
-              <div className="p-4 h-[380px] overflow-y-auto font-mono text-[11px] leading-relaxed flex flex-col gap-2">
+              <div
+                ref={terminalViewportRef}
+                className="p-4 h-[380px] overflow-y-auto font-mono text-[11px] leading-relaxed flex flex-col gap-2"
+              >
                 {terminalHistory.map((item, idx) => (
                   <div
                     key={idx}
@@ -659,7 +664,6 @@ export default function Content({
                     {item.text}
                   </div>
                 ))}
-                <div ref={terminalEndRef} />
               </div>
 
               <form

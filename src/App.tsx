@@ -18,12 +18,22 @@ const CHAPTERS = [
 
 function MonolithShell() {
   const { theme } = useTheme();
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches
+  );
   const [activeChapter, setActiveChapter] = useState(0);
   const [wireframe, setWireframe] = useState(false);
   const [fanned, setFanned] = useState(false);
 
   const manualNavUntilRef = useRef(0);
   const horizontalProgressRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 1024px)");
+    const onChange = (event: MediaQueryListEvent) => setIsDesktop(event.matches);
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
 
   useLayoutEffect(() => {
     const previousScrollRestoration = window.history.scrollRestoration;
@@ -135,37 +145,41 @@ function MonolithShell() {
       </div>
 
       {/* Desktop Left Fixed 3D Space Corridor */}
-      <aside
-        aria-label="3D Deep Space Corridor"
-        className="hidden lg:block fixed left-0 top-0 bottom-0 w-[210px] z-40 border-r border-border bg-background"
-      >
-        <SpaceCorridor
-          resolvedTheme={theme}
-          onGoHome={() => jumpToChapter("origin", 0)}
-        />
-      </aside>
+      {isDesktop && (
+        <aside
+          aria-label="3D Deep Space Corridor"
+          className="hidden lg:block fixed left-0 top-0 bottom-0 w-[210px] z-40 border-r border-border bg-background"
+        >
+          <SpaceCorridor
+            resolvedTheme={theme}
+            onGoHome={() => jumpToChapter("origin", 0)}
+          />
+        </aside>
+      )}
 
       {/* Full-bleed Workspace: Space Corridor (left) + Editorial Content + Sticky 3D Navigator */}
       <div className="lg:pl-[210px] grid grid-cols-1 lg:grid-cols-12 min-h-screen">
         {/* Persistent Spatial 3D Navigator (first on mobile, sticky right column on desktop) */}
-        <section
-          aria-label="Interactive 3D Section Navigator"
-          className="order-first lg:order-last lg:col-span-5 h-[50vh] min-h-[340px] lg:sticky lg:top-0 lg:h-dvh"
-        >
-          <MonolithStage
-            activeChapter={activeChapter}
-            chapterLabel={`${currentChapter.num} // ${currentChapter.label}`}
-            resolvedTheme={theme}
-            wireframe={wireframe}
-            onToggleWireframe={() => setWireframe((w) => !w)}
-            exploded={fanned}
-            onToggleExploded={toggleFanned}
-            onSelectChapter={jumpToChapter}
-          />
-        </section>
+        {isDesktop && (
+          <section
+            aria-label="Interactive 3D Section Navigator"
+            className="order-last lg:col-span-5 lg:sticky lg:top-0 lg:h-dvh"
+          >
+            <MonolithStage
+              activeChapter={activeChapter}
+              chapterLabel={`${currentChapter.num} // ${currentChapter.label}`}
+              resolvedTheme={theme}
+              wireframe={wireframe}
+              onToggleWireframe={() => setWireframe((w) => !w)}
+              exploded={fanned}
+              onToggleExploded={toggleFanned}
+              onSelectChapter={jumpToChapter}
+            />
+          </section>
+        )}
 
         {/* Editorial Architecture Column */}
-        <div className="order-last lg:order-first lg:col-span-7 flex flex-col">
+        <div className="lg:order-first lg:col-span-7 flex min-w-0 flex-col">
           <Header />
           <Content
             wireframe={wireframe}
